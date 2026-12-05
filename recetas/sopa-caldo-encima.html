@@ -14,7 +14,7 @@
         "@type": "Recipe",
         "name": "Sopa de caldo 'poncima'",
         "image": [
-          "https://recetasconsabor.es/images/sopa_caldo_encima.jpg",
+          "https://recetasconsabor.es/images/sopa-caldo-encima.jpg",
           "https://recetasconsabor.es/sopa-caldo-encima/sopa-caldo-encima1.png",
           "https://recetasconsabor.es/sopa-caldo-encima/sopa-caldo-encima2.png",
           "https://recetasconsabor.es/images/sopa-caldo-encima/sopa-caldo-encima3.png",
@@ -54,7 +54,7 @@
     </script>
 
     <link rel="stylesheet" href="../css/style.css?v=4">
-    <link rel="stylesheet" href="../css/misRecetas.css?v=4">
+    <link rel="stylesheet" href="../css/recetas.css?v=4">
     <link rel="stylesheet" href="../css/hamburger.css?v=4">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 </head>
@@ -64,7 +64,7 @@
     <header id="header"></header>
     <script>
         // Incluimos el header dinámicamente
-        fetch("header.html")
+        fetch("../components/header.html")
             .then(response => response.text())
             .then(data => {
                 document.getElementById("header").innerHTML = data;
@@ -88,7 +88,7 @@
                 <!-- Carrusel imágenes -->
                 <div class="slider">
                     <div class="slider--inner">
-                        <img src="../images/sopa_caldo_encima.jpg" alt="Sopa caldo por encima">
+                        <img src="../images/sopa-caldo-encima.jpg" alt="Sopa caldo por encima">
                         <img src="../images/sopa-caldo-encima/sopa-caldo-encima1.png" alt="Sopa caldo por encima">
                         <img src="../images/sopa-caldo-encima/sopa-caldo-encima2.png" alt="Sopa caldo por encima">
                         <img src="../images/sopa-caldo-encima/sopa-caldo-encima3.png" alt="Sopa caldo por encima">
@@ -103,7 +103,7 @@
                 
                 <!-- Miniaturas -->
                 <div class="thumbs-container">
-                    <img class="thumb" data-index="0" src="../images/sopa_caldo_encima.jpg" alt="Sopa caldo por encima">
+                    <img class="thumb" data-index="0" src="../images/sopa-caldo-encima.jpg" alt="Sopa caldo por encima">
                     <img class="thumb" data-index="1" src="../images/sopa-caldo-encima/sopa-caldo-encima1.png" alt="Sopa caldo por encima">
                     <img class="thumb" data-index="2" src="../images/sopa-caldo-encima/sopa-caldo-encima2.png" alt="Sopa caldo por encima">
                     <img class="thumb" data-index="3" src="../images/sopa-caldo-encima/sopa-caldo-encima3.png" alt="Sopa caldo por encima">
@@ -159,6 +159,6 @@
     </footer>
     
     <!-- JavaScript -->
-    <script src="../js/myScript.js?v=3"></script>
+    <script src="../js/main.js?v=3"></script>
 </body>
 </html>
