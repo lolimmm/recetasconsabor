@@ -5,29 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" sizes="32x32" href="../images/chef-hat.png">
     <title>Arroz con habichuelas</title>
-    <link rel="stylesheet" href="../css/style.css?v=4">
-    <link rel="stylesheet" href="../css/recetas.css?v=4">
-    <link rel="stylesheet" href="../css/hamburger.css?v=4">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="../css/style.css?v=7">
+    <link rel="stylesheet" href="../css/recetas.css?v=7">
+    <link rel="stylesheet" href="../css/hamburger.css?v=7">
 </head>
 
 <body>
     <!-- Cabecera -->
     <header id="header"></header>
-    <script>
-        // Incluimos el header dinámicamente
-        fetch("../components/header.html")
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById("header").innerHTML = data;
-            })
-            .catch(error => console.error("Error al cargar el header: ", error))
-
-            // Esperar a que agrege el contenido y luego inicializar el menú
-                setTimeout(() => {
-                    inicializarMenuHamburger();
-                }, 100); // Pequeño retraso para asegurar que el DOM se haya actualizado
-    </script>
 
     <a name="pasos"></a>
  
@@ -124,6 +109,6 @@
     </footer>
     
     <!-- JavaScript -->
-    <script src="../js/main.js?v=3"></script>
+    <script src="../js/main.js?v=4"></script>
 </body>
 </html>

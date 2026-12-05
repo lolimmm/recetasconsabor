@@ -1,65 +1,42 @@
-<!-- Bloque que contiene el menú de navegación y el logo con su título -->
+<!-- =========================================================
+     CABECERA COMÚN (logo + menú + buscador)
+     La carga js/main.js en todas las páginas.
+     {{BASE}} se sustituye automáticamente por la ruta hasta la raíz
+     ("" en index.html, "../" en las páginas de recetas/).
+     El submenú y las opciones del buscador se generan desde
+     el array RECETAS de js/main.js.
+     ========================================================= -->
 <div class="menu-logo">
-    <!-- Logo y Título -->
-    <div class="logo"><a href="../index.html"><img src="../images/chef-hat.png" alt="" width="60px" height="60px"></a><h1>RECETAS CON SABOR</h1></div>
+    <!-- Logo y título -->
+    <div class="logo"><a href="{{BASE}}index.html"><img src="{{BASE}}images/chef-hat.png" alt="" width="60px" height="60px"></a><h1>RECETAS CON SABOR</h1></div>
 
     <!-- Menú de navegación -->
     <div class="menu">
 
-        <!-- MENÚ -->
+        <!-- Botón hamburguesa (solo visible en móvil) -->
         <div class="hamburger" id="hamburger">
             <span></span>
             <span></span>
             <span></span>
         </div>
-        
+
         <nav class="nav-menu" id="nav-menu">
             <ul>
-                <li><a href="../index.html">INICIO</a></li>
-                <li><a href="../index.html#recetas">Recetas</a>
-                    <!-- Submenú -->
-                    <ul>
-                        <li><a href="./emblanco.html#pasos">En blanco</a></li>
-                        <li><a href="./sopa-caldo-encima.html#pasos">Sopa de caldo "poncima"</a></li>
-                        <li><a href="./pure-verduras.html#pasos">Puré de verduras</a></li>
-                        <li><a href="./magro-tomates.html#pasos">Magro con tomates</a></li>
-                        <li><a href="./gazpachuelo.html#pasos">Gazpachuelo</a></li>
-                        <li><a href="./lentejas.html#pasos">Lentejas</a></li>
-                        <li><a href="./habichuelas.html#pasos">Potaje de habichuelas</a></li>
-                        <li><a href="./cazuela-costilla.html#pasos">Cazuela de patatas con costilla</a></li>
-                        <li><a href="./cazuela-pollo.html#pasos">Cazuela de patatas con pollo</a></li>
-                        <li><a href="./cazuela-arroz.html#pasos">Cazuela de arroz</a></li>
-                        <li><a href="./cazuela-fideos.html#pasos">Cazuela de fideos</a></li>
-                        <li><a href="./arroz-habichuelas.html#pasos">Arroz con habichuelas</a></li>
-                    </ul>
+                <li><a href="{{BASE}}index.html">INICIO</a></li>
+                <li><a href="{{BASE}}index.html#recetas">Recetas</a>
+                    <!-- Submenú: se rellena desde js/main.js -->
+                    <ul id="submenu-recetas"></ul>
                 </li>
-        
+                <!-- Para añadir una sección nueva, añade aquí otro <li> -->
             </ul>
         </nav>
 
-
-        <!-- Buscador -->
-        <!-- Añadimos a la imagen el evento para cuando se haga 'click' se ejecute la función getVal() -->
+        <!-- Buscador: al pulsar la lupa se ejecuta getVal() -->
         <div class="search-container">
-            <i class="search-icon"><img src="../images/lupa.png" alt="" width="20px" height="20px" id="buscar" onclick="getVal()"></i>
-            <input class="search-input" type="text" list="recetas" id="receta" name="receta" placeholder="Buscar...">
+            <i class="search-icon"><img src="{{BASE}}images/lupa.png" alt="" width="20px" height="20px" id="buscar" onclick="getVal()"></i>
+            <input class="search-input" type="text" list="sugerencias-recetas" id="receta" name="receta" placeholder="Buscar...">
         </div>
-        <datalist id="recetas">
-            <option data-val="./emblanco.html#pasos" value="En blanco"></option>
-            <option data-val="./sopa-caldo-encima.html#pasos" value="Sopa de caldo por encima"></option>
-            <option data-val="./pure-verduras.html#pasos" value="Puré de verduras"></option>
-            <option data-val="./magro-tomates.html#pasos" value="Magro con tomates"></option>
-            <option data-val="./gazpachuelo.html#pasos" value="Gazpachuelo"></option>
-            <option data-val="./lentejas.html#pasos" value="Lentejas"></option>
-            <option data-val="./habichuelas.html#pasos" value="Potaje de habichuelas o fabada"></option>
-            <option data-val="./cazuela-costilla.html#pasos" value="Cazuela de patatas con costilla"></option>
-            <option data-val="./cazuela-pollo.html#pasos" value="Cazuela de patatas con pollo"></option>
-            <option data-val="./cazuela-arroz.html#pasos" value="Cazuela de arroz"></option>
-            <option data-val="./cazuela-fideos.html#pasos" value="Cazuela de fideos"></option>
-            <option data-val="./arroz-habichuelas.html#pasos" value="Arroz con habichuelas"></option>
-        </datalist>
+        <!-- Sugerencias del buscador: se rellenan desde js/main.js -->
+        <datalist id="sugerencias-recetas"></datalist>
     </div>
 </div>
-
-
-<!-- header para las distintas páginas de las recetas -->

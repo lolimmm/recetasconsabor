@@ -5,161 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" sizes="32x32" href="./images/chef-hat.png">
     <title>Recetas con Sabor</title>
-    <link rel="stylesheet" href="./css/style.css?v=6">
-    <link rel="stylesheet" href="./css/hamburger.css?v=6">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-    <script>
-        setTimeout(() => {
-            inicializarMenuHamburger();
-        }, 100); 
-    </script>
+    <link rel="stylesheet" href="./css/style.css?v=7">
+    <link rel="stylesheet" href="./css/hamburger.css?v=7">
 </head>
 
 <body>
     <!-- Cabecera -->
-    <header>  
-        <!-- Bloque que contiene el menú de navegación y el logo con su título -->
-        <div class="menu-logo">
-            <!-- Logo y Título -->
-            <div class="logo"><a href="./index.html"><img src="./images/chef-hat.png" alt="" width="60px" height="60px"></a><h1>RECETAS CON SABOR</h1></div>
-
-            <!-- Menú de navegación -->
-            <div class="menu">
-            
-                <!-- MENÚ -->
-                <div class="hamburger" id="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            
-                <nav class="nav-menu" id="nav-menu">
-                    <ul>
-                        <li><a href="./index.html">INICIO</a></li>
-                        <li><a href="#recetas">Recetas</a>
-                            <!-- Submenú -->
-                            <ul>
-                                <li><a href="./recetas/emblanco.html#pasos">En blanco</a></li>
-                                <li><a href="./recetas/sopa-caldo-encima.html#pasos">Sopa de caldo "poncima"</a></li>
-                                <li><a href="./recetas/pure-verduras.html#pasos">Puré de verduras</a></li>
-                                <li><a href="./recetas/magro-tomates.html#pasos">Magro con tomates</a></li>
-                                <li><a href="./recetas/gazpachuelo.html#pasos">Gazpachuelo</a></li>
-                                <li><a href="./recetas/lentejas.html#pasos">Lentejas</a></li>
-                                <li><a href="./recetas/habichuelas.html#pasos">Potaje de habichuelas</a></li>
-                                <li><a href="./recetas/cazuela-costilla.html#pasos">Cazuela de patatas con costilla</a></li>
-                                <li><a href="./recetas/cazuela-pollo.html#pasos">Cazuela de patatas con pollo</a></li>
-                                <li><a href="./recetas/cazuela-arroz.html#pasos">Cazuela de arroz</a></li>
-                                <li><a href="./recetas/cazuela-fideos.html#pasos">Cazuela de fideos</a></li>
-                                <li><a href="./recetas/arroz-habichuelas.html#pasos">Arroz con habichuelas</a></li>
-                            </ul>
-                        </li>
-            
-                    </ul>
-                </nav>
-
-                <!-- Buscador -->
-                <!-- Añadimos a la imagen el evento para cuando se haga 'click' se ejecute la función getVal() -->
-                <div class="search-container">
-                    <i class="search-icon"><img src="./images/lupa.png" alt="" width="20px" height="20px" id="buscar" onclick="getVal()"></i>
-                    <input class="search-input" type="text" list="recetas" id="receta" name="receta" placeholder="Buscar...">
-                </div>
-                <datalist id="recetas">
-                    <option data-val="./recetas/emblanco.html#pasos" value="En blanco"></option>
-                    <option data-val="./recetas/sopa-caldo-encima.html#pasos" value="Sopa de caldo por encima"></option>
-                    <option data-val="./recetas/pure-verduras.html#pasos" value="Puré de verduras"></option>
-                    <option data-val="./recetas/magro-tomates.html#pasos" value="Magro con tomates"></option>
-                    <option data-val="./recetas/gazpachuelo.html#pasos" value="Gazpachuelo"></option>
-                    <option data-val="./recetas/lentejas.html#pasos" value="Lentejas"></option>
-                    <option data-val="./recetas/habichuelas.html#pasos" value="Potaje de habichuelas o fabada"></option>
-                    <option data-val="./recetas/cazuela-costilla.html#pasos" value="Cazuela de patatas con costilla"></option>
-                    <option data-val="./recetas/cazuela-pollo.html#pasos" value="Cazuela de patatas con pollo"></option>
-                    <option data-val="./recetas/cazuela-arroz.html#pasos" value="Cazuela de arroz"></option>
-                    <option data-val="./recetas/cazuela-fideos.html#pasos" value="Cazuela de fideos"></option>
-                    <option data-val="./recetas/arroz-habichuelas.html#pasos" value="Arroz con habichuelas"></option>
-                </datalist>
-            </div>
-            
-        </div>
+    <header>
+        <!-- Logo, menú y buscador: se cargan desde components/header.html -->
+        <div id="header"></div>
 
         <div id="banner">
-            <img src="./images/vegetales.jpg">
-        </div> 
+            <img src="./images/vegetales.jpg" alt="">
+        </div>
     </header>
 
-     
     <!-- Contenedor principal -->
     <main class="contenedor">
         <div class="recetas">
             <h2>Mis Recetas</h2>
 
-            <!-- Enlaces con imágenes a las distintas recetas -->
+            <!-- Ancla para el enlace "Recetas" del menú -->
             <a name="recetas"></a>
-            <div class="enlaces">
-                <div>
-                    <a href="./recetas/sopa-caldo-encima.html#pasos"><img src="./images/sopa-caldo-encima.jpg" alt="sopa de caldo por encima"></a>
-                    <p>Sopa de caldo "poncima"</p>
-                </div> 
-                
-                <div>
-                    <a href="./recetas/emblanco.html#pasos"><img src="./images/emblanco.jpg" alt="emblanco"></a>
-                    <p>En blanco</p>
-                </div>    
-                
-                <div>
-                    <a href="./recetas/pure-verduras.html#pasos"><img src="./images/pure1.jpg" alt="Puré de verduras"></a>
-                    <p>Puré de verduras</p>
-                </div> 
 
-                <div>
-                    <a href="./recetas/magro-tomates.html#pasos"><img src="./images/magro-tomates.jpg" alt="Magro con tomates"></a>
-                    <p>Magro con tomates</p>
-                </div> 
-
-                <div>
-                    <a href="./recetas/gazpachuelo.html#pasos"><img src="./images/gazpachuelo.png" alt="Gazpachuelo"></a>
-                    <p>Gazpachuelo</p>
-                </div> 
-
-                <div>
-                    <a href="./recetas/lentejas.html#pasos"><img src="./images/lentejas.jpg" alt="Lentejas"></a>
-                    <p>Lentejas</p>
-                </div> 
-
-                <div>
-                    <a href="./recetas/habichuelas.html#pasos"><img src="./images/habichuelas-fabada.png" alt="Potaje de habichuelas"></a>
-                    <p>Potaje de habichuelas o fabada</p>
-                </div> 
-
-                <div>
-                    <a href="./recetas/cazuela-costilla.html#pasos"><img src="./images/cazuela-costilla.jpg" alt="Cazuela de patatas con costilla"></a>
-                    <p>Cazuela de patatas (con costilla)</p>
-                </div>  
-
-                <div>
-                    <a href="./recetas/cazuela-arroz.html#pasos"><img src="./images/cazuela-arroz.jpg" alt="Cazuela de arroz"></a>
-                    <p>Cazuela de arroz</p>
-                </div> 
-
-                <div>
-                    <a href="./recetas/cazuela-fideos.html#pasos"><img src="./images/cazuela-fideos.jpg" alt="Cazuela de fideos"></a>
-                    <p>Cazuela de fideos</p>
-                </div> 
-
-                <div>
-                    <a href="./recetas/arroz-habichuelas.html#pasos"><img src="./images/arroz-habichuelas/arroz-habichuelas7.png" alt="Arroz con habichuelas"></a>
-                    <p>Arroz con habichuelas</p>
-                </div>
-                
-            </div>
-            
+            <!-- Tarjetas de recetas: se generan desde el array RECETAS de js/main.js -->
+            <div class="enlaces" id="lista-recetas"></div>
         </div>
     </main>
 
     <footer>
         <a href=""></a>
     </footer>
-    
+
     <!-- JavaScript -->
-    <script src="js/main.js?v=3"></script>
+    <script src="js/main.js?v=4"></script>
 </body>
 </html>

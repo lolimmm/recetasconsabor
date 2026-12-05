@@ -2,31 +2,59 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 /*-----------------------------------------------------*/
+/*---- Variables: colores, fuentes y medidas comunes ---*/
+/*-----------------------------------------------------*/
+/* Cambiando un valor aquí se actualiza en todo el sitio */
+:root {
+    /* Colores */
+    --color-fondo: #f9f5ec;          /* fondo de la página */
+    --color-superficie: #f2ead9;     /* fondo de bloques y menú */
+    --color-texto: #000000;          /* texto general */
+    --color-primario: #392d13;       /* marrón oscuro: títulos y enlaces */
+    --color-secundario: #7F786A;     /* gris-marrón: bordes y hover */
+    --color-borde-suave: #CCCCCC;    /* separadores del menú */
+    --color-sombra: rgba(127, 120, 106, 0.4);
+
+    /* Fuentes */
+    --fuente-base: 'Montserrat', sans-serif;
+    --fuente-logo: "Skranji", system-ui, sans-serif;
+    --fuente-titulos: "Poppins", sans-serif;
+
+    /* Medidas */
+    --ancho-contenido: 90%;
+    --radio-grande: 2rem;
+    --radio-pill: 25px;
+}
+
+/*-----------------------------------------------------*/
 /*----Contenido en común del index y demás páginas ----*/
 /*-----------------------------------------------------*/
 
-*{
+/* border-box: el padding y el borde se incluyen dentro del ancho */
+*,
+*::before,
+*::after {
 	margin:0;
 	padding:0;
-	/*box-sizing: border-box;*/
+	box-sizing: border-box;
 }
 
 body {
-    background-color: #f9f5ec;
+    background-color: var(--color-fondo);
     width: 100%;
-    font-family: 'Montserrat', sans-serif;
-    color: #000000;
+    font-family: var(--fuente-base);
+    color: var(--color-texto);
 }
 
 header #banner {
-    width: 90%;
+    width: var(--ancho-contenido);
     margin: auto;
     margin-top: 1rem;
     margin-bottom: 1rem;
     padding: 0.5rem;
 
     /* background-color: #ece0c6; */
-    border-radius: 2rem;
+    border-radius: var(--radio-grande);
 
     display: flex; 
     justify-content: space-around; 
@@ -40,10 +68,10 @@ header #banner img {
     box-shadow: 0 0 15px 0px rgba(0, 0, 0, 0.5);
     
     opacity: 0.7;
-    border-radius: 2rem;
+    border-radius: var(--radio-grande);
     /* border-width: 2px; */
     /* border-style: solid; */
-    /* border-color: #392d13; */
+    /* border-color: var(--color-primario); */
     
 }
 
@@ -57,7 +85,7 @@ header #banner img:hover {
 /*-------------------------------------------------------------*/
 
 .menu-logo{
-    width: 90%;
+    width: var(--ancho-contenido);
     margin: auto;
     margin-top: 1.5rem;
 
@@ -75,16 +103,16 @@ header #banner img:hover {
 }
 
 h1, .contenedor h2 {
-    font-family: "Skranji", system-ui, sans-serif;
+    font-family: var(--fuente-logo);
     font-weight: 400;
     font-style: normal;
-    color:  #392d13;
+    color:  var(--color-primario);
     
     padding: 0.5rem;
 }
 
 .contenedor h2 {
-    font-family: "Poppins", sans-serif;
+    font-family: var(--fuente-titulos);
     font-weight: 600;
 }
 
@@ -115,15 +143,15 @@ div .menu {
  }
 
  .menu ul li{
-    background-color: #f2ead9;
-    color: #7F786A;
+    background-color: var(--color-superficie);
+    color: var(--color-secundario);
 }
 
 /*Cambiar el color del elemento ancla cuando se coloque el puntero*/
 .menu ul a:hover {
-    border: solid thin #f9f5ec;
-    color: #f9f5ec;
-    background-color: #7F786A;
+    border: solid thin var(--color-fondo);
+    color: var(--color-fondo);
+    background-color: var(--color-secundario);
 }
 
 .menu ul a{
@@ -131,9 +159,9 @@ div .menu {
     padding: 0.4rem 0.5rem; 
     line-height: 2.1em; 
     text-decoration: none; 
-    color: #392d13;
+    color: var(--color-primario);
     font-weight: bold;
-    border-left: #CCCCCC solid thin; 
+    border-left: var(--color-borde-suave) solid thin; 
 }
 
 /*---------------*/
@@ -150,7 +178,7 @@ div .menu {
 }
 .menu li ul li{
     float: none; 
-    border-top: #CCCCCC solid thin;
+    border-top: var(--color-borde-suave) solid thin;
 }
 
 .menu li ul a {
@@ -173,7 +201,7 @@ div .menu {
    width: max-content;
    padding: 10px 15px 10px 40px;
    border: 1px solid #ccc;
-   border-radius: 25px;
+   border-radius: var(--radio-pill);
    font-size: 16px;
    outline: none;
    transition: border-color 0.3s ease;
@@ -181,7 +209,7 @@ div .menu {
 }
 
 .search-input:focus {
-   border-color: #7F786A;
+   border-color: var(--color-secundario);
    box-shadow: 0 0 5px rgba(127, 120, 106,0.5);
 }
 
@@ -199,7 +227,7 @@ div .menu {
 /*----Contenido princicipal----*/
 /*-----------------------------*/
 main {
-    width: 90%;
+    width: var(--ancho-contenido);
     margin: auto;
     margin-top: 0.5rem;
     padding: 0.5rem;
@@ -216,9 +244,9 @@ main {
     margin-bottom: 1rem;
     padding: 1.5rem;
 
-    border-radius: 2rem;
-    background-color: #f2ead9;
-    border: solid thin #7F786A;
+    border-radius: var(--radio-grande);
+    background-color: var(--color-superficie);
+    border: solid thin var(--color-secundario);
 
     display: flex;
     flex-direction: column;
@@ -240,7 +268,7 @@ p {
 }
 
 footer {
-    width: 90%;
+    width: var(--ancho-contenido);
     margin: auto;
     margin-top: 1rem;
     margin-bottom: 1rem;
@@ -266,13 +294,13 @@ main {
 }
 
 .enlaces div {
-    border: solid thin #7f786a;
+    border: solid thin var(--color-secundario);
     text-align: center;
     padding-bottom: 0.5rem;
    
     margin: 0.5rem;
     width: 160px;
-    box-shadow: 2px 2px 4px 4px rgba(127, 120, 106, 0.4);
+    box-shadow: 2px 2px 4px 4px var(--color-sombra);
     word-wrap: break-word; 
     overflow: hidden; 
 }
