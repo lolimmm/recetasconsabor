@@ -1,42 +1,76 @@
 <!-- =========================================================
-     CABECERA COMÚN (logo + menú + buscador)
-     La carga js/main.js en todas las páginas.
-     {{BASE}} se sustituye automáticamente por la ruta hasta la raíz
+     CABECERA COMÚN (logo + menú de navegación + buscador)
+     Cargada por js/main.js dentro de <header id="header">.
+     {{BASE}} se sustituye automáticamente por la ruta a la raíz
      ("" en index.html, "../" en las páginas de recetas/).
-     El submenú y las opciones del buscador se generan desde
-     el array RECETAS de js/main.js.
      ========================================================= -->
-<div class="menu-logo">
-    <!-- Logo y título -->
-    <div class="logo"><a href="{{BASE}}index.html"><img src="{{BASE}}images/chef-hat.png" alt="" width="60px" height="60px"></a><h1>RECETAS CON SABOR</h1></div>
+<div class="header-inner">
+    <!-- Marca: logo y título (enlaza siempre al inicio) -->
+    <a href="{{BASE}}index.html" class="brand" aria-label="Recetas con Sabor - Inicio">
+        <img src="{{BASE}}images/chef-hat.png" alt="" width="42" height="42" class="brand-logo">
+        <span class="brand-title">Recetas con Sabor</span>
+    </a>
 
-    <!-- Menú de navegación -->
-    <div class="menu">
+    <!-- Botón hamburguesa accesible (visible en móvil/tablet) -->
+    <button type="button"
+            class="hamburger"
+            id="hamburger"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="nav-panel">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+    </button>
 
-        <!-- Botón hamburguesa (solo visible en móvil) -->
-        <div class="hamburger" id="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
+    <!-- Panel de navegación y buscador (colapsable suavemente en móvil) -->
+    <div class="nav-panel" id="nav-panel">
+        <div class="nav-panel-inner">
+            <nav class="nav-menu" id="nav-menu" aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="{{BASE}}index.html" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item has-submenu" id="item-recetas">
+                        <div class="nav-link-group">
+                            <a href="{{BASE}}index.html#recetas" class="nav-link">Recetas</a>
+                            <button type="button"
+                                    class="submenu-toggle"
+                                    id="submenu-toggle"
+                                    aria-label="Desplegar lista de recetas"
+                                    aria-expanded="false"
+                                    aria-controls="submenu-recetas">
+                                <svg class="chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <!-- Submenú: se rellena dinámicamente desde js/main.js -->
+                        <ul class="submenu" id="submenu-recetas"></ul>
+                    </li>
+                    <!-- Para añadir una nueva sección en el futuro, añade aquí otro <li class="nav-item"> -->
+                </ul>
+            </nav>
+
+            <!-- Buscador accesible: funciona con clic en la lupa y con la tecla Enter -->
+            <form class="search-form" id="search-form" role="search">
+                <label for="receta" class="sr-only">Buscar una receta</label>
+                <input class="search-input"
+                       type="search"
+                       list="sugerencias-recetas"
+                       id="receta"
+                       name="receta"
+                       placeholder="Buscar receta..."
+                       autocomplete="off">
+                <button type="submit" class="search-btn" id="buscar" aria-label="Buscar receta">
+                    <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <!-- Sugerencias del buscador: se rellenan desde js/main.js -->
+                <datalist id="sugerencias-recetas"></datalist>
+            </form>
         </div>
-
-        <nav class="nav-menu" id="nav-menu">
-            <ul>
-                <li><a href="{{BASE}}index.html">INICIO</a></li>
-                <li><a href="{{BASE}}index.html#recetas">Recetas</a>
-                    <!-- Submenú: se rellena desde js/main.js -->
-                    <ul id="submenu-recetas"></ul>
-                </li>
-                <!-- Para añadir una sección nueva, añade aquí otro <li> -->
-            </ul>
-        </nav>
-
-        <!-- Buscador: al pulsar la lupa se ejecuta getVal() -->
-        <div class="search-container">
-            <i class="search-icon"><img src="{{BASE}}images/lupa.png" alt="" width="20px" height="20px" id="buscar" onclick="getVal()"></i>
-            <input class="search-input" type="text" list="sugerencias-recetas" id="receta" name="receta" placeholder="Buscar...">
-        </div>
-        <!-- Sugerencias del buscador: se rellenan desde js/main.js -->
-        <datalist id="sugerencias-recetas"></datalist>
     </div>
 </div>

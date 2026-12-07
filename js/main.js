@@ -39,12 +39,16 @@ const RECETAS = [
 // Devuelve el enlace a una receta, saltando directamente a la sección de pasos
 const enlaceReceta = (receta) => `${BASE}${receta.url}#pasos`;
 
+// Normaliza texto (minúsculas y sin tildes) para facilitar las búsquedas
+const normalizarTexto = (texto) =>
+    texto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 
 /* =========================================================
    CABECERA
    ========================================================= */
 
-// Descarga components/header.html, lo inserta en <... id="header">
+// Descarga components/header.html, lo inserta en <header id="header">
 // y, cuando ya está en el DOM, rellena el menú y activa sus eventos.
 async function cargarHeader() {
     const contenedor = document.getElementById("header");
@@ -61,6 +65,7 @@ async function cargarHeader() {
         rellenarSubmenu();
         rellenarBuscador();
         inicializarMenuHamburger();
+        inicializarBuscador();
     } catch (error) {
         console.error("Error al cargar el header: ", error);
     }
@@ -77,7 +82,6 @@ function rellenarSubmenu() {
 }
 
 // Crea las sugerencias del buscador (<option> del <datalist>).
-// Cada opción guarda en data-val la URL a la que hay que ir.
 function rellenarBuscador() {
     const datalist = document.getElementById("sugerencias-recetas");
     if (!datalist) return;
@@ -86,7 +90,6 @@ function rellenarBuscador() {
     RECETAS.forEach(r => {
         const opcion = document.createElement("option");
         opcion.value = r.titulo;
-        opcion.dataset.val = enlaceReceta(r);
         datalist.appendChild(opcion);
     });
 }
@@ -115,33 +118,114 @@ function pintarTarjetas() {
    BUSCADOR
    ========================================================= */
 
-// Se ejecuta al pulsar la lupa: busca la receta cuyo título coincide
-// con lo escrito y navega a su página. Si no coincide ninguna, no hace nada.
-function getVal() {
+// Activa el formulario del buscador para responder tanto al clic
+// en el botón de lupa como al pulsar la tecla Enter.
+function inicializarBuscador() {
+    const form = document.getElementById("search-form");
     const input = document.getElementById("receta");
-    const datalist = document.getElementById("sugerencias-recetas");
+    if (!form || !input) return;
 
-    const opcion = Array.from(datalist.options).find(op => op.value === input.value);
-    if (!opcion) return;
+    form.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+        buscarReceta();
+    });
 
-    window.open(opcion.dataset.val, "_self");
+    // Quita el borde de aviso en cuanto el usuario vuelve a escribir
+    input.addEventListener("input", () => {
+        form.classList.remove("no-match");
+    });
+}
+
+// Busca la receta en RECETAS (primero coincidencia exacta y si no, parcial,
+// sin distinguir mayúsculas ni tildes) y navega a su página.
+function buscarReceta() {
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("receta");
+    if (!input) return;
+
+    const consulta = normalizarTexto(input.value);
+    if (!consulta) {
+        input.focus();
+        return;
+    }
+
+    const coincidencia =
+        RECETAS.find(r => normalizarTexto(r.titulo) === consulta) ||
+        RECETAS.find(r => normalizarTexto(r.titulo).includes(consulta));
+
+    if (coincidencia) {
+        window.location.href = enlaceReceta(coincidencia);
+    } else if (form) {
+        form.classList.add("no-match");
+        input.focus();
+    }
 }
 
 
 /* =========================================================
-   MENÚ RESPONSIVE
+   MENÚ RESPONSIVE Y SUBMENÚ ACCESIBLE
    ========================================================= */
 
-// Al pulsar el icono hamburguesa, abre/cierra el menú en móvil
-// (las clases "active" y "show" están definidas en hamburger.css).
+// Controla la apertura/cierre del menú en móvil, el submenú de Recetas,
+// los atributos aria-expanded y el cierre al pulsar fuera o con Escape.
 function inicializarMenuHamburger() {
+    const header = document.getElementById("header");
     const hamburger = document.getElementById("hamburger");
-    const navMenu = document.getElementById("nav-menu");
-    if (!hamburger || !navMenu) return;
+    const navPanel = document.getElementById("nav-panel");
+    const itemRecetas = document.getElementById("item-recetas");
+    const submenuToggle = document.getElementById("submenu-toggle");
+    if (!hamburger || !navPanel) return;
 
+    const cerrarSubmenu = () => {
+        if (!itemRecetas || !submenuToggle) return;
+        itemRecetas.classList.remove("open");
+        submenuToggle.setAttribute("aria-expanded", "false");
+    };
+
+    const cerrarMenuMovil = () => {
+        hamburger.classList.remove("active");
+        navPanel.classList.remove("show");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.setAttribute("aria-label", "Abrir menú de navegación");
+        cerrarSubmenu();
+    };
+
+    // Botón hamburguesa (móvil)
     hamburger.addEventListener("click", () => {
-        hamburger.classList.toggle("active");
-        navMenu.classList.toggle("show");
+        const abierto = navPanel.classList.toggle("show");
+        hamburger.classList.toggle("active", abierto);
+        hamburger.setAttribute("aria-expanded", String(abierto));
+        hamburger.setAttribute("aria-label", abierto ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+        if (!abierto) cerrarSubmenu();
+    });
+
+    // Botón desplegable del submenú "Recetas" (cómodo en móvil y teclado)
+    if (itemRecetas && submenuToggle) {
+        submenuToggle.addEventListener("click", () => {
+            const abierto = itemRecetas.classList.toggle("open");
+            submenuToggle.setAttribute("aria-expanded", String(abierto));
+        });
+    }
+
+    // Al pulsar cualquier enlace del menú, cerramos el desplegable en móvil
+    navPanel.addEventListener("click", (evento) => {
+        if (evento.target.closest("a")) {
+            cerrarMenuMovil();
+        }
+    });
+
+    // Cerrar al hacer clic fuera de la cabecera
+    document.addEventListener("click", (evento) => {
+        if (header && !header.contains(evento.target)) {
+            cerrarMenuMovil();
+        }
+    });
+
+    // Cerrar con la tecla Escape (accesibilidad de teclado)
+    document.addEventListener("keydown", (evento) => {
+        if (evento.key === "Escape") {
+            cerrarMenuMovil();
+        }
     });
 }
 
