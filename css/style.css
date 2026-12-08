@@ -18,6 +18,8 @@
     --color-sombra: rgba(127, 120, 106, 0.4);
     --sombra-header: 0 4px 18px rgba(57, 45, 19, 0.08);
     --sombra-dropdown: 0 12px 28px rgba(57, 45, 19, 0.14);
+    --sombra-card: 0 4px 14px rgba(57, 45, 19, 0.06);
+    --sombra-card-hover: 0 12px 28px rgba(57, 45, 19, 0.13);
 
     /* Fuentes */
     --fuente-base: 'Montserrat', sans-serif;
@@ -555,7 +557,7 @@ main {
     align-content: center;
 }
 
-.pasos, .recetas {
+.pasos {
     max-width: 80%;
     margin: auto;
     margin-top: 1rem;
@@ -590,42 +592,180 @@ footer {
 }
 
 /*-----------------------------------------------------*/
-/*---- Tarjetas del index (sin rediseñar todavía) -----*/
+/*---- Sección de Recetas y cuadrícula de tarjetas ----*/
 /*-----------------------------------------------------*/
 
-.enlaces {
-    padding: 1rem;
-
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    flex-wrap: wrap;
+.recetas-seccion {
+    width: 100%;
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 2.5rem 0 3.5rem;
 }
 
-.enlaces div {
-    border: solid thin var(--color-secundario);
+/* Cabecera de la sección */
+.recetas-cabecera {
     text-align: center;
-    padding-bottom: 0.5rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+}
 
-    margin: 0.5rem;
-    width: 160px;
-    box-shadow: 2px 2px 4px 4px var(--color-sombra);
-    word-wrap: break-word;
+.recetas-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--color-primario);
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* Línea decorativa sutil bajo el título */
+.recetas-titulo::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 0.65rem auto 0;
+    border-radius: var(--radio-pill);
+    background-color: var(--color-acento);
+}
+
+.recetas-subtitulo {
+    font-family: var(--fuente-base);
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    color: var(--color-secundario);
+    max-width: 540px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.55;
+}
+
+/* Cuadrícula responsive (mobile-first): 1 col móvil, 2 tablet, 3 escritorio, 4 pantalla ancha */
+.recetas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+}
+
+@media (min-width: 600px) {
+    .recetas-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 960px) {
+    .recetas-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .recetas-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Tarjeta editorial de receta */
+.receta-card {
+    background-color: var(--color-superficie-clara);
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio-medio);
+    box-shadow: var(--sombra-card);
     overflow: hidden;
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
 }
 
-.enlaces div p {
-    margin-top: 10px;
+.receta-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-card-hover);
+    border-color: rgba(140, 90, 43, 0.35);
 }
 
-main .recetas img {
-    width: 160px;
-    height: auto;
-    transition: transform 0.3s ease;
+/* Toda la tarjeta es clicable y mantiene altura uniforme dentro de su fila */
+.receta-card-link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
 }
 
-main .recetas img:hover {
-    transform: scale(1.2);
+.receta-card-link:focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: -2px;
+    border-radius: var(--radio-medio);
+}
+
+/* Contenedor de imagen con proporción fija para alinear toda la cuadrícula */
+.receta-card-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--color-superficie);
+}
+
+.receta-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.receta-card:hover .receta-card-img,
+.receta-card-link:focus-visible .receta-card-img {
+    transform: scale(1.05);
+}
+
+/* Cuerpo de texto: título arriba y CTA alineado siempre abajo */
+.receta-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.receta-card-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-primario);
+    margin: 0;
+    padding: 0;
+    transition: color var(--transicion);
+}
+
+.receta-card:hover .receta-card-titulo,
+.receta-card-link:focus-visible .receta-card-titulo {
+    color: var(--color-acento);
+}
+
+.receta-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--fuente-titulos);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-acento);
+}
+
+.receta-card-flecha {
+    display: inline-block;
+    transition: transform var(--transicion);
+}
+
+.receta-card:hover .receta-card-flecha,
+.receta-card-link:focus-visible .receta-card-flecha {
+    transform: translateX(4px);
 }
 
 /*-----------------------------------------------------*/

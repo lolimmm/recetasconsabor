@@ -99,17 +99,24 @@ function rellenarBuscador() {
    TARJETAS DE LA PÁGINA PRINCIPAL
    ========================================================= */
 
-// Genera una tarjeta (imagen + título) por receta dentro de #lista-recetas.
+// Genera una tarjeta clicable (imagen + título + enlace) por receta dentro de #lista-recetas.
 // Solo actúa en index.html, que es la única página con ese contenedor.
 function pintarTarjetas() {
     const lista = document.getElementById("lista-recetas");
     if (!lista) return;
 
     lista.innerHTML = RECETAS.map(r => `
-        <div>
-            <a href="${enlaceReceta(r)}"><img src="${BASE}${r.imagen}" alt="${r.titulo}"></a>
-            <p>${r.titulo}</p>
-        </div>`
+        <article class="receta-card">
+            <a href="${enlaceReceta(r)}" class="receta-card-link">
+                <div class="receta-card-media">
+                    <img src="${BASE}${r.imagen}" alt="${r.titulo}" class="receta-card-img" loading="lazy">
+                </div>
+                <div class="receta-card-body">
+                    <h3 class="receta-card-titulo">${r.titulo}</h3>
+                    <span class="receta-card-cta">Ver receta <span class="receta-card-flecha" aria-hidden="true">→</span></span>
+                </div>
+            </a>
+        </article>`
     ).join("");
 }
 

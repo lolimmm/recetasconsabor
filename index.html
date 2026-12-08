@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" sizes="32x32" href="./images/chef-hat.png">
     <title>Recetas con Sabor</title>
-    <link rel="stylesheet" href="./css/style.css?v=10">
+    <link rel="stylesheet" href="./css/style.css?v=11">
 </head>
 
 <body>
@@ -37,15 +37,17 @@
 
     <!-- Contenedor principal -->
     <main class="contenedor">
-        <div class="recetas">
-            <h2>Mis Recetas</h2>
+        <section class="recetas-seccion" id="recetas" aria-labelledby="titulo-recetas">
+            <div class="recetas-cabecera">
+                <h2 class="recetas-titulo" id="titulo-recetas">Mis Recetas</h2>
+                <p class="recetas-subtitulo">
+                    Platos caseros de cuchara y cocina tradicional explicados paso a paso
+                </p>
+            </div>
 
-            <!-- Ancla para el enlace "Recetas" del menú -->
-            <a name="recetas"></a>
-
-            <!-- Tarjetas de recetas: se generan desde el array RECETAS de js/main.js -->
-            <div class="enlaces" id="lista-recetas"></div>
-        </div>
+            <!-- Tarjetas de recetas: se generan dinámicamente desde el array RECETAS de js/main.js -->
+            <div class="recetas-grid" id="lista-recetas"></div>
+        </section>
     </main>
 
     <footer>
@@ -53,6 +55,6 @@
     </footer>
 
     <!-- JavaScript -->
-    <script src="js/main.js?v=5"></script>
+    <script src="js/main.js?v=6"></script>
 </body>
 </html>
