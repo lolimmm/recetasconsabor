@@ -17,23 +17,24 @@ const BASE = (() => {
    Única fuente de datos del sitio. Desde aquí se generan:
    el submenú, las opciones del buscador y las tarjetas del index.
    Para añadir una receta nueva, basta con añadir una línea aquí.
-     - titulo: texto que se muestra
-     - url:    página de la receta (relativa a la raíz)
-     - imagen: foto de la tarjeta (relativa a la raíz)
+     - titulo:    texto que se muestra
+     - categoria: tipo de plato en singular (para la etiqueta y los filtros)
+     - url:       página de la receta (relativa a la raíz)
+     - imagen:    foto de la tarjeta (relativa a la raíz)
    ========================================================= */
 const RECETAS = [
-    { titulo: 'Sopa de caldo "poncima"',         url: "recetas/sopa-caldo-encima.html", imagen: "images/sopa-caldo-encima.jpg" },
-    { titulo: "En blanco",                       url: "recetas/emblanco.html",          imagen: "images/emblanco.jpg" },
-    { titulo: "Puré de verduras",                url: "recetas/pure-verduras.html",     imagen: "images/pure1.jpg" },
-    { titulo: "Magro con tomates",               url: "recetas/magro-tomates.html",     imagen: "images/magro-tomates.jpg" },
-    { titulo: "Gazpachuelo",                     url: "recetas/gazpachuelo.html",       imagen: "images/gazpachuelo.png" },
-    { titulo: "Lentejas",                        url: "recetas/lentejas.html",          imagen: "images/lentejas.jpg" },
-    { titulo: "Potaje de habichuelas o fabada",  url: "recetas/habichuelas.html",       imagen: "images/habichuelas-fabada.png" },
-    { titulo: "Cazuela de patatas con costilla", url: "recetas/cazuela-costilla.html",  imagen: "images/cazuela-costilla.jpg" },
-    { titulo: "Cazuela de patatas con pollo",    url: "recetas/cazuela-pollo.html",     imagen: "images/cazuela-pollo.png" },
-    { titulo: "Cazuela de arroz",                url: "recetas/cazuela-arroz.html",     imagen: "images/cazuela-arroz.jpg" },
-    { titulo: "Cazuela de fideos",               url: "recetas/cazuela-fideos.html",    imagen: "images/cazuela-fideos.jpg" },
-    { titulo: "Arroz con habichuelas",           url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.png" },
+    { titulo: 'Sopa de caldo "poncima"',         categoria: "Sopa",   url: "recetas/sopa-caldo-encima.html", imagen: "images/sopa-caldo-encima.jpg" },
+    { titulo: "En blanco",                       categoria: "Sopa",   url: "recetas/emblanco.html",          imagen: "images/emblanco.jpg" },
+    { titulo: "Puré de verduras",                categoria: "Puré",   url: "recetas/pure-verduras.html",     imagen: "images/pure1.jpg" },
+    { titulo: "Magro con tomates",               categoria: "Guiso",  url: "recetas/magro-tomates.html",     imagen: "images/magro-tomates.jpg" },
+    { titulo: "Gazpachuelo",                     categoria: "Sopa",   url: "recetas/gazpachuelo.html",       imagen: "images/gazpachuelo.png" },
+    { titulo: "Lentejas",                        categoria: "Potaje", url: "recetas/lentejas.html",          imagen: "images/lentejas.jpg" },
+    { titulo: "Potaje de habichuelas o fabada",  categoria: "Potaje", url: "recetas/habichuelas.html",       imagen: "images/habichuelas-fabada.png" },
+    { titulo: "Cazuela de patatas con costilla", categoria: "Guiso",  url: "recetas/cazuela-costilla.html",  imagen: "images/cazuela-costilla.jpg" },
+    { titulo: "Cazuela de patatas con pollo",    categoria: "Guiso",  url: "recetas/cazuela-pollo.html",     imagen: "images/cazuela-pollo.png" },
+    { titulo: "Cazuela de arroz",                categoria: "Arroz",  url: "recetas/cazuela-arroz.html",     imagen: "images/cazuela-arroz.jpg" },
+    { titulo: "Cazuela de fideos",               categoria: "Guiso",  url: "recetas/cazuela-fideos.html",    imagen: "images/cazuela-fideos.jpg" },
+    { titulo: "Arroz con habichuelas",           categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.png" },
 ];
 
 // Devuelve el enlace a una receta, saltando directamente a la sección de pasos
@@ -99,25 +100,55 @@ function rellenarBuscador() {
    TARJETAS DE LA PÁGINA PRINCIPAL
    ========================================================= */
 
-// Genera una tarjeta clicable (imagen + título + enlace) por receta dentro de #lista-recetas.
-// Solo actúa en index.html, que es la única página con ese contenedor.
-function pintarTarjetas() {
-    const lista = document.getElementById("lista-recetas");
-    if (!lista) return;
+// Genera una tarjeta clicable (imagen + categoría + título + enlace) por receta
+// dentro de #lista-recetas. Acepta una lista filtrada o muestra todas por defecto.
+function pintarTarjetas(lista = RECETAS) {
+    const contenedor = document.getElementById("lista-recetas");
+    if (!contenedor) return;
 
-    lista.innerHTML = RECETAS.map(r => `
+    contenedor.innerHTML = lista.map(r => `
         <article class="receta-card">
             <a href="${enlaceReceta(r)}" class="receta-card-link">
                 <div class="receta-card-media">
                     <img src="${BASE}${r.imagen}" alt="${r.titulo}" class="receta-card-img" loading="lazy">
                 </div>
                 <div class="receta-card-body">
-                    <h3 class="receta-card-titulo">${r.titulo}</h3>
+                    <div class="receta-card-info">
+                        <span class="receta-card-categoria">${r.categoria}</span>
+                        <h3 class="receta-card-titulo">${r.titulo}</h3>
+                    </div>
                     <span class="receta-card-cta">Ver receta <span class="receta-card-flecha" aria-hidden="true">→</span></span>
                 </div>
             </a>
         </article>`
     ).join("");
+}
+
+// Activa los botones de filtro por categoría en index.html:
+// actualiza aria-pressed, el estado visual activo y vuelve a pintar las tarjetas.
+function inicializarFiltros() {
+    const barra = document.getElementById("filtros-categorias");
+    if (!barra) return;
+
+    const botones = barra.querySelectorAll(".filtro-btn");
+
+    botones.forEach(boton => {
+        boton.addEventListener("click", () => {
+            const categoria = boton.dataset.categoria;
+
+            botones.forEach(b => {
+                const esActivo = b === boton;
+                b.classList.toggle("activo", esActivo);
+                b.setAttribute("aria-pressed", String(esActivo));
+            });
+
+            const filtradas = categoria === "Todas"
+                ? RECETAS
+                : RECETAS.filter(r => r.categoria === categoria);
+
+            pintarTarjetas(filtradas);
+        });
+    });
 }
 
 
@@ -283,4 +314,5 @@ function inicializarCarrusel() {
    ========================================================= */
 cargarHeader();
 pintarTarjetas();
+inicializarFiltros();
 inicializarCarrusel();

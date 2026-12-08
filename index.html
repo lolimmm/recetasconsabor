@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" sizes="32x32" href="./images/chef-hat.png">
     <title>Recetas con Sabor</title>
-    <link rel="stylesheet" href="./css/style.css?v=11">
+    <link rel="stylesheet" href="./css/style.css?v=12">
 </head>
 
 <body>
@@ -45,6 +45,16 @@
                 </p>
             </div>
 
+            <!-- Barra de filtros por categoría -->
+            <div class="filtros-categorias" id="filtros-categorias" role="group" aria-label="Filtrar recetas por categoría">
+                <button type="button" class="filtro-btn activo" data-categoria="Todas" aria-pressed="true">Todas</button>
+                <button type="button" class="filtro-btn" data-categoria="Sopa" aria-pressed="false">Sopas</button>
+                <button type="button" class="filtro-btn" data-categoria="Potaje" aria-pressed="false">Potajes</button>
+                <button type="button" class="filtro-btn" data-categoria="Arroz" aria-pressed="false">Arroces</button>
+                <button type="button" class="filtro-btn" data-categoria="Guiso" aria-pressed="false">Guisos</button>
+                <button type="button" class="filtro-btn" data-categoria="Puré" aria-pressed="false">Purés</button>
+            </div>
+
             <!-- Tarjetas de recetas: se generan dinámicamente desde el array RECETAS de js/main.js -->
             <div class="recetas-grid" id="lista-recetas"></div>
         </section>
@@ -55,6 +65,6 @@
     </footer>
 
     <!-- JavaScript -->
-    <script src="js/main.js?v=6"></script>
+    <script src="js/main.js?v=7"></script>
 </body>
 </html>
