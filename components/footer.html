@@ -1,0 +1,37 @@
+<!-- =========================================================
+     PIE DE PÁGINA COMÚN (footer)
+     Cargado por js/main.js dentro de <div id="footer">.
+     {{BASE}} se sustituye automáticamente por la ruta a la raíz
+     ("" en index.html, "../" en las páginas de recetas/).
+     ========================================================= -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <!-- Marca y descripción breve -->
+            <div class="footer-brand">
+                <a href="{{BASE}}index.html" class="footer-logo-link" aria-label="Recetas con Sabor - Inicio">
+                    <img src="{{BASE}}images/chef-hat.png" alt="" width="36" height="36" class="footer-logo">
+                    <span class="footer-title">Recetas con Sabor</span>
+                </a>
+                <p class="footer-desc">
+                    Cocina casera y tradicional de Cártama y el Valle del Guadalhorce (Málaga): platos de cuchara, guisos y sabores de siempre explicados paso a paso.
+                </p>
+            </div>
+
+            <!-- Enlaces rápidos de navegación -->
+            <nav class="footer-nav" aria-label="Enlaces del pie de página">
+                <h2 class="footer-heading">Navegación</h2>
+                <ul class="footer-links">
+                    <li><a href="{{BASE}}index.html">Inicio</a></li>
+                    <li><a href="{{BASE}}index.html#recetas">Recetas</a></li>
+                    <!-- Para añadir más enlaces en el futuro, añade aquí otro <li> -->
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Línea inferior de copyright -->
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; <span id="anio-actual">2026</span> Recetas con Sabor. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>

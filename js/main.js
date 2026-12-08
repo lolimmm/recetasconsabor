@@ -96,6 +96,27 @@ function rellenarBuscador() {
 }
 
 
+// Descarga components/footer.html y lo inserta en <div id="footer">.
+// Si la página actual no tiene #footer, no hace nada.
+async function cargarFooter() {
+    const contenedor = document.getElementById("footer");
+    if (!contenedor) return;
+
+    try {
+        const respuesta = await fetch(`${BASE}components/footer.html`);
+        if (!respuesta.ok) throw new Error(respuesta.status);
+        const html = await respuesta.text();
+
+        contenedor.innerHTML = html.replaceAll("{{BASE}}", BASE);
+
+        // Actualiza automáticamente el año del copyright
+        const anio = document.getElementById("anio-actual");
+        if (anio) anio.textContent = new Date().getFullYear();
+    } catch (error) {
+        console.error("Error al cargar el footer: ", error);
+    }
+}
+
 /* =========================================================
    TARJETAS DE LA PÁGINA PRINCIPAL
    ========================================================= */
@@ -313,6 +334,7 @@ function inicializarCarrusel() {
    página ya existe cuando se ejecutan estas funciones.
    ========================================================= */
 cargarHeader();
+cargarFooter();
 pintarTarjetas();
 inicializarFiltros();
 inicializarCarrusel();
