@@ -52,25 +52,30 @@
                 </ul>
             </nav>
 
-            <!-- Buscador accesible: funciona con clic en la lupa y con la tecla Enter -->
-            <form class="search-form" id="search-form" role="search">
-                <label for="receta" class="sr-only">Buscar una receta</label>
-                <input class="search-input"
-                       type="search"
-                       list="sugerencias-recetas"
-                       id="receta"
-                       name="receta"
-                       placeholder="Buscar receta..."
-                       autocomplete="off">
-                <button type="submit" class="search-btn" id="buscar" aria-label="Buscar receta">
-                    <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                </button>
-                <!-- Sugerencias del buscador: se rellenan desde js/main.js -->
-                <datalist id="sugerencias-recetas"></datalist>
-            </form>
+            <!-- Buscador con desplegable propio accesible -->
+            <div class="search-wrapper" id="search-wrapper">
+                <form class="search-form" id="search-form" role="search">
+                    <label for="receta" class="sr-only">Buscar una receta</label>
+                    <input class="search-input"
+                           type="search"
+                           id="receta"
+                           name="receta"
+                           placeholder="Buscar receta..."
+                           autocomplete="off"
+                           role="combobox"
+                           aria-autocomplete="list"
+                           aria-expanded="false"
+                           aria-controls="resultados-busqueda">
+                    <button type="submit" class="search-btn" id="buscar" aria-label="Buscar receta">
+                        <svg class="search-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </form>
+                <!-- Lista de coincidencias en tiempo real: se rellena desde js/main.js -->
+                <ul id="resultados-busqueda" class="buscador-resultados" role="listbox" aria-label="Resultados de búsqueda" hidden></ul>
+            </div>
         </div>
     </div>
 </div>

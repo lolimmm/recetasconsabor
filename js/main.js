@@ -23,18 +23,18 @@ const BASE = (() => {
      - imagen:    foto de la tarjeta (relativa a la raíz)
    ========================================================= */
 const RECETAS = [
-    { titulo: 'Sopa de caldo "poncima"',         categoria: "Sopa",   url: "recetas/sopa-caldo-encima.html", imagen: "images/sopa-caldo-encima.jpg" },
-    { titulo: "En blanco",                       categoria: "Sopa",   url: "recetas/emblanco.html",          imagen: "images/emblanco.jpg" },
-    { titulo: "Puré de verduras",                categoria: "Puré",   url: "recetas/pure-verduras.html",     imagen: "images/pure1.jpg" },
-    { titulo: "Magro con tomates",               categoria: "Guiso",  url: "recetas/magro-tomates.html",     imagen: "images/magro-tomates.jpg" },
-    { titulo: "Gazpachuelo",                     categoria: "Sopa",   url: "recetas/gazpachuelo.html",       imagen: "images/gazpachuelo.png" },
-    { titulo: "Lentejas",                        categoria: "Potaje", url: "recetas/lentejas.html",          imagen: "images/lentejas.jpg" },
-    { titulo: "Potaje de habichuelas o fabada",  categoria: "Potaje", url: "recetas/habichuelas.html",       imagen: "images/habichuelas-fabada.png" },
-    { titulo: "Cazuela de patatas con costilla", categoria: "Guiso",  url: "recetas/cazuela-costilla.html",  imagen: "images/cazuela-costilla.jpg" },
-    { titulo: "Cazuela de patatas con pollo",    categoria: "Guiso",  url: "recetas/cazuela-pollo.html",     imagen: "images/cazuela-pollo.png" },
-    { titulo: "Cazuela de arroz",                categoria: "Arroz",  url: "recetas/cazuela-arroz.html",     imagen: "images/cazuela-arroz.jpg" },
-    { titulo: "Cazuela de fideos",               categoria: "Guiso",  url: "recetas/cazuela-fideos.html",    imagen: "images/cazuela-fideos.jpg" },
-    { titulo: "Arroz con habichuelas",           categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.png" },
+    { titulo: 'Sopa de caldo "poncima"', categoria: "Sopa", url: "recetas/sopa-caldo-encima.html", imagen: "images/sopa-caldo-encima.jpg" },
+    { titulo: "En blanco", categoria: "Sopa", url: "recetas/emblanco.html", imagen: "images/emblanco.jpg" },
+    { titulo: "Puré de verduras", categoria: "Puré", url: "recetas/pure-verduras.html", imagen: "images/pure1.jpg" },
+    { titulo: "Magro con tomates", categoria: "Guiso", url: "recetas/magro-tomates.html", imagen: "images/magro-tomates.jpg" },
+    { titulo: "Gazpachuelo", categoria: "Sopa", url: "recetas/gazpachuelo.html", imagen: "images/gazpachuelo.png" },
+    { titulo: "Lentejas", categoria: "Potaje", url: "recetas/lentejas.html", imagen: "images/lentejas.jpg" },
+    { titulo: "Potaje de habichuelas o fabada", categoria: "Potaje", url: "recetas/habichuelas.html", imagen: "images/habichuelas-fabada.png" },
+    { titulo: "Cazuela de patatas con costilla", categoria: "Guiso", url: "recetas/cazuela-costilla.html", imagen: "images/cazuela-costilla.jpg" },
+    { titulo: "Cazuela de patatas con pollo", categoria: "Guiso", url: "recetas/cazuela-pollo.html", imagen: "images/cazuela-pollo.png" },
+    { titulo: "Cazuela de arroz", categoria: "Arroz", url: "recetas/cazuela-arroz.html", imagen: "images/cazuela-arroz.jpg" },
+    { titulo: "Cazuela de fideos", categoria: "Guiso", url: "recetas/cazuela-fideos.html", imagen: "images/cazuela-fideos.jpg" },
+    { titulo: "Arroz con habichuelas", categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.png" },
 ];
 
 // Devuelve el enlace a una receta, saltando directamente a la sección de pasos
@@ -56,7 +56,7 @@ async function cargarHeader() {
     if (!contenedor) return;
 
     try {
-        const respuesta = await fetch(`${BASE}components/header.html`);
+        const respuesta = await fetch(`${BASE}components/header.html?v=3`, { cache: "no-store" });
         if (!respuesta.ok) throw new Error(respuesta.status);
         const html = await respuesta.text();
 
@@ -64,7 +64,6 @@ async function cargarHeader() {
         contenedor.innerHTML = html.replaceAll("{{BASE}}", BASE);
 
         rellenarSubmenu();
-        rellenarBuscador();
         inicializarMenuHamburger();
         inicializarBuscador();
     } catch (error) {
@@ -82,19 +81,6 @@ function rellenarSubmenu() {
     ).join("");
 }
 
-// Crea las sugerencias del buscador (<option> del <datalist>).
-function rellenarBuscador() {
-    const datalist = document.getElementById("sugerencias-recetas");
-    if (!datalist) return;
-
-    datalist.innerHTML = "";
-    RECETAS.forEach(r => {
-        const opcion = document.createElement("option");
-        opcion.value = r.titulo;
-        datalist.appendChild(opcion);
-    });
-}
-
 
 // Descarga components/footer.html y lo inserta en <div id="footer">.
 // Si la página actual no tiene #footer, no hace nada.
@@ -103,7 +89,7 @@ async function cargarFooter() {
     if (!contenedor) return;
 
     try {
-        const respuesta = await fetch(`${BASE}components/footer.html`);
+        const respuesta = await fetch(`${BASE}components/footer.html?v=3`, { cache: "no-store" });
         if (!respuesta.ok) throw new Error(respuesta.status);
         const html = await respuesta.text();
 
@@ -174,50 +160,182 @@ function inicializarFiltros() {
 
 
 /* =========================================================
-   BUSCADOR
+   BUSCADOR CON DESPLEGABLE PROPIO
    ========================================================= */
 
-// Activa el formulario del buscador para responder tanto al clic
-// en el botón de lupa como al pulsar la tecla Enter.
+// Filtra las recetas cuyo título o categoría coinciden con la consulta
+// (sin distinguir mayúsculas ni tildes).
+function filtrarRecetas(consulta) {
+    const texto = normalizarTexto(consulta);
+    if (!texto) return [];
+
+    return RECETAS.filter(r =>
+        normalizarTexto(r.titulo).includes(texto) ||
+        normalizarTexto(r.categoria).includes(texto)
+    );
+}
+
+// Activa el buscador en tiempo real, la navegación por teclado
+// (flechas arriba/abajo, Enter y Escape) y el envío con lupa o Enter.
 function inicializarBuscador() {
+    const wrapper = document.getElementById("search-wrapper");
     const form = document.getElementById("search-form");
     const input = document.getElementById("receta");
     if (!form || !input) return;
 
+    // Si por cualquier motivo el <ul> de resultados no estuviera en el DOM,
+    // lo creamos dinámicamente justo después del <form> dentro de #search-wrapper.
+    let lista = document.getElementById("resultados-busqueda");
+    if (!lista) {
+        lista = document.createElement("ul");
+        lista.id = "resultados-busqueda";
+        lista.className = "buscador-resultados";
+        lista.setAttribute("role", "listbox");
+        lista.setAttribute("aria-label", "Resultados de búsqueda");
+        lista.setAttribute("hidden", "");
+        (wrapper || form.parentElement).appendChild(lista);
+    }
+
+    // Garantiza los atributos ARIA del input
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("aria-controls", "resultados-busqueda");
+    input.setAttribute("aria-expanded", "false");
+
+    let resultadosActuales = [];
+    let indiceActivo = -1;
+
+    const cerrarResultados = () => {
+        lista.setAttribute("hidden", "");
+        input.setAttribute("aria-expanded", "false");
+        input.removeAttribute("aria-activedescendant");
+        indiceActivo = -1;
+    };
+
+    const actualizarActivo = (nuevoIndice) => {
+        const opciones = lista.querySelectorAll(".buscador-item");
+        if (!opciones.length) return;
+
+        // Envolver al llegar al principio o al final de la lista
+        if (nuevoIndice < 0) nuevoIndice = opciones.length - 1;
+        if (nuevoIndice >= opciones.length) nuevoIndice = 0;
+
+        indiceActivo = nuevoIndice;
+
+        opciones.forEach((li, i) => {
+            const activo = i === indiceActivo;
+            li.classList.toggle("activo", activo);
+            li.setAttribute("aria-selected", String(activo));
+        });
+
+        const itemActivo = opciones[indiceActivo];
+        input.setAttribute("aria-activedescendant", itemActivo.id);
+        itemActivo.scrollIntoView({ block: "nearest" });
+    };
+
+    const mostrarResultados = (coincidencias) => {
+        resultadosActuales = coincidencias;
+        indiceActivo = -1;
+        input.removeAttribute("aria-activedescendant");
+
+        if (coincidencias.length === 0) {
+            lista.innerHTML = `<li class="buscador-vacio" role="status">No se encontraron recetas</li>`;
+        } else {
+            lista.innerHTML = coincidencias.map((r, i) => `
+                <li role="option" id="resultado-opcion-${i}" class="buscador-item" aria-selected="false">
+                    <a href="${enlaceReceta(r)}" class="buscador-enlace">
+                        <span class="buscador-titulo">${r.titulo}</span>
+                        <span class="buscador-cat">${r.categoria}</span>
+                    </a>
+                </li>`
+            ).join("");
+        }
+
+        lista.removeAttribute("hidden");
+        input.setAttribute("aria-expanded", "true");
+    };
+
+    // Lógica común al pulsar Enter o el botón de la lupa
+    const ejecutarBusqueda = () => {
+        // Si el usuario ha seleccionado una opción con las flechas, navegamos a ella
+        if (!lista.hidden && indiceActivo >= 0 && resultadosActuales[indiceActivo]) {
+            window.location.href = enlaceReceta(resultadosActuales[indiceActivo]);
+            return;
+        }
+
+        const consulta = normalizarTexto(input.value);
+        if (!consulta) {
+            cerrarResultados();
+            input.focus();
+            return;
+        }
+
+        const coincidencias = filtrarRecetas(consulta);
+        const exacta = coincidencias.find(r => normalizarTexto(r.titulo) === consulta);
+
+        // Solo navega directamente si hay coincidencia exacta o un único resultado
+        if (exacta) {
+            window.location.href = enlaceReceta(exacta);
+        } else if (coincidencias.length === 1) {
+            window.location.href = enlaceReceta(coincidencias[0]);
+        } else if (coincidencias.length > 1) {
+            mostrarResultados(coincidencias);
+        } else {
+            form.classList.add("no-match");
+            mostrarResultados([]);
+            input.focus();
+        }
+    };
+
+    // Evita siempre el envío nativo del formulario (clic en la lupa o Enter)
     form.addEventListener("submit", (evento) => {
         evento.preventDefault();
-        buscarReceta();
+        ejecutarBusqueda();
     });
 
-    // Quita el borde de aviso en cuanto el usuario vuelve a escribir
+    // Filtrado en tiempo real al escribir
     input.addEventListener("input", () => {
         form.classList.remove("no-match");
+        const consulta = normalizarTexto(input.value);
+
+        if (!consulta) {
+            cerrarResultados();
+            return;
+        }
+
+        mostrarResultados(filtrarRecetas(consulta));
     });
-}
 
-// Busca la receta en RECETAS (primero coincidencia exacta y si no, parcial,
-// sin distinguir mayúsculas ni tildes) y navega a su página.
-function buscarReceta() {
-    const form = document.getElementById("search-form");
-    const input = document.getElementById("receta");
-    if (!input) return;
+    // Navegación con flechas arriba/abajo, Enter sin recarga y cierre con Escape
+    input.addEventListener("keydown", (evento) => {
+        if (evento.key === "ArrowDown") {
+            evento.preventDefault();
+            if (lista.hidden && normalizarTexto(input.value)) {
+                mostrarResultados(filtrarRecetas(input.value));
+            }
+            if (!lista.hidden && resultadosActuales.length > 0) {
+                actualizarActivo(indiceActivo + 1);
+            }
+        } else if (evento.key === "ArrowUp") {
+            evento.preventDefault();
+            if (!lista.hidden && resultadosActuales.length > 0) {
+                actualizarActivo(indiceActivo - 1);
+            }
+        } else if (evento.key === "Enter") {
+            evento.preventDefault();
+            ejecutarBusqueda();
+        } else if (evento.key === "Escape" && !lista.hidden) {
+            evento.stopPropagation();
+            cerrarResultados();
+        }
+    });
 
-    const consulta = normalizarTexto(input.value);
-    if (!consulta) {
-        input.focus();
-        return;
-    }
-
-    const coincidencia =
-        RECETAS.find(r => normalizarTexto(r.titulo) === consulta) ||
-        RECETAS.find(r => normalizarTexto(r.titulo).includes(consulta));
-
-    if (coincidencia) {
-        window.location.href = enlaceReceta(coincidencia);
-    } else if (form) {
-        form.classList.add("no-match");
-        input.focus();
-    }
+    // Cerrar desplegable al hacer clic fuera del buscador
+    const contenedorClic = wrapper || form;
+    document.addEventListener("click", (evento) => {
+        if (!contenedorClic.contains(evento.target)) {
+            cerrarResultados();
+        }
+    });
 }
 
 
