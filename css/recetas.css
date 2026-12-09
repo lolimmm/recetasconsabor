@@ -1,86 +1,467 @@
+/* =========================================================
+   ESTILOS DE PÁGINAS DE RECETA (recetas/*.html)
+   Usa las variables definidas en :root dentro de css/style.css
+   para mantener paleta, tipografía y radios coherentes con la portada.
+   ========================================================= */
+
 /*-----------------------------------------------------*/
-/*----Contenido Principal de las páginas de recetas----*/
+/*---- Contenedor principal de la ficha de receta -----*/
 /*-----------------------------------------------------*/
 
-main ul, main ol {
-    margin-left: 2.5rem;
+main.receta-pagina {
+    width: var(--ancho-contenido);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.75rem 0 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    line-height: 1.65;
+}
+
+/*-----------------------------------------------------*/
+/*---- Barra superior: volver atrás + categoría -------*/
+/*-----------------------------------------------------*/
+
+.receta-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.receta-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radio-pill);
+    background-color: var(--color-superficie-clara);
+    border: 1px solid var(--color-borde-suave);
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion), transform var(--transicion);
+}
+
+.receta-volver:hover,
+.receta-volver:focus-visible {
+    background-color: var(--color-superficie);
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+    transform: translateX(-2px);
+    outline: none;
+}
+
+.receta-categoria {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radio-pill);
+    background-color: var(--color-superficie);
+    color: var(--color-acento);
+    font-family: var(--fuente-titulos);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/*-----------------------------------------------------*/
+/*---- Cabecera: título principal y descripción -------*/
+/*-----------------------------------------------------*/
+
+.receta-cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 780px;
+}
+
+.receta-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--color-primario);
+    margin: 0;
+    padding: 0;
+}
+
+.receta-descripcion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.receta-descripcion p {
+    margin: 0;
+    padding: 0;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: var(--color-texto);
+}
+
+/*-----------------------------------------------------*/
+/*---- Galería / carrusel de fotos responsive ---------*/
+/*-----------------------------------------------------*/
+
+.receta-galeria {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.receta-pagina .slider {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    border-radius: var(--radio-medio);
+    overflow: hidden;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde-suave);
+    box-shadow: var(--sombra-card);
+}
+
+.receta-pagina .slider--inner {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.receta-pagina .slider--inner::-webkit-scrollbar {
+    display: none;
+}
+
+/* Proporción uniforme 16/10 con recorte limpio para todas las fotos */
+.receta-pagina .slider--inner img {
+    width: 100%;
+    min-width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+    scroll-snap-align: center;
+}
+
+/* Botones accesibles de foto anterior / siguiente */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--color-borde-suave);
+    background-color: rgba(255, 253, 248, 0.9);
+    color: var(--color-primario);
+    box-shadow: 0 4px 12px rgba(35, 29, 18, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color var(--transicion), color var(--transicion), transform var(--transicion);
+}
+
+.slider-prev {
+    left: 0.85rem;
+}
+
+.slider-next {
+    right: 0.85rem;
+}
+
+.slider-btn:hover,
+.slider-btn:focus-visible {
+    background-color: var(--color-primario);
+    color: var(--color-superficie-clara);
+    transform: translateY(-50%) scale(1.06);
+    outline: 2px solid var(--color-superficie-clara);
+    outline-offset: 2px;
+}
+
+/* Tira de miniaturas */
+.receta-pagina .thumbs-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0.25rem 0;
+    overflow-x: auto;
+}
+
+.receta-pagina .thumb {
+    flex-shrink: 0;
+    width: 76px;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: var(--radio-pequeno);
+    overflow: hidden;
+    background: var(--color-superficie);
+    cursor: pointer;
+    opacity: 0.62;
+    transition: opacity var(--transicion), border-color var(--transicion), transform var(--transicion);
+}
+
+.receta-pagina .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.receta-pagina .thumb:hover,
+.receta-pagina .thumb:focus-visible {
+    opacity: 0.92;
+    outline: none;
+    border-color: var(--color-secundario);
+}
+
+.receta-pagina .thumb.active {
+    opacity: 1;
+    border-color: var(--color-acento);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-card);
+}
+
+/*-----------------------------------------------------*/
+/*---- Cuerpo: Ingredientes + Elaboración -------------*/
+/*-----------------------------------------------------*/
+
+.receta-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(270px, 0.9fr) 1.45fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.receta-bloque {
+    border-radius: var(--radio-medio);
+    border: 1px solid var(--color-borde-suave);
+    box-shadow: var(--sombra-card);
+    padding: 1.75rem;
+}
+
+.receta-bloque-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    margin: 0 0 1.25rem;
+    padding: 0 0 0.75rem;
+    border-bottom: 2px solid var(--color-borde-suave);
+}
+
+/* Tarjeta destacada de ingredientes (fija al hacer scroll en escritorio) */
+.receta-ingredientes {
+    background-color: var(--color-superficie);
+    position: sticky;
+    top: calc(var(--altura-header) + 1.25rem);
+}
+
+.lista-ingredientes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.lista-ingredientes li {
+    position: relative;
+    padding: 0.6rem 0 0.6rem 1.35rem;
+    border-bottom: 1px solid var(--color-borde-suave);
+    font-size: 0.96rem;
+    color: var(--color-texto);
+}
+
+.lista-ingredientes li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Viñeta cálida personalizada */
+.lista-ingredientes li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.05rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--color-acento);
+}
+
+/* Tarjeta de pasos numerados visualmente */
+.receta-elaboracion {
+    background-color: var(--color-superficie-clara);
+}
+
+.lista-pasos {
+    list-style: none;
+    counter-reset: paso;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.lista-pasos > li {
+    counter-increment: paso;
+    position: relative;
+    padding: 0.15rem 0 0.15rem 3.1rem;
+    font-size: 1rem;
+    line-height: 1.72;
+    color: var(--color-texto);
+}
+
+/* Insignia circular con el número de cada paso */
+.lista-pasos > li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+    background-color: var(--color-primario);
+    color: var(--color-superficie-clara);
+    font-family: var(--fuente-titulos);
+    font-size: 0.92rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sublista opcional dentro de un paso (ej. olla express vs convencional) */
+.lista-pasos ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0.8rem 1rem;
+    background-color: var(--color-fondo);
+    border-left: 3px solid var(--color-acento);
+    border-radius: 0 var(--radio-pequeno) var(--radio-pequeno) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.lista-pasos ul li {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding: 0;
+}
+
+/*-----------------------------------------------------*/
+/*---- Responsive: móvil y tablet (hasta 860px) -------*/
+/*-----------------------------------------------------*/
+
+@media only screen and (max-width: 860px) {
+    main.receta-pagina {
+        width: 92%;
+        padding: 1.25rem 0 2.5rem;
+        gap: 1.5rem;
+    }
+
+    .receta-cuerpo {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .receta-ingredientes {
+        position: static;
+    }
+
+    .receta-bloque {
+        padding: 1.35rem;
+    }
+
+    .receta-pagina .slider--inner img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .slider-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .receta-pagina .thumb {
+        width: 60px;
+    }
+
+    .lista-pasos > li {
+        padding-left: 2.75rem;
+    }
+
+    .lista-pasos > li::before {
+        width: 1.95rem;
+        height: 1.95rem;
+        font-size: 0.86rem;
+    }
+}
+
+/*-----------------------------------------------------*/
+/*---- Compatibilidad temporal para recetas sin migrar -*/
+/*---- (se limpiará al actualizar las otras 11 páginas) -*/
+/*-----------------------------------------------------*/
+
+.pasos ul,
+.pasos ol {
+    margin-left: 2rem;
     padding-left: 0.5rem;
     padding-right: 0.5rem;
 }
 
-main li {
-    padding-bottom: 1rem;
+.pasos li {
+    padding-bottom: 0.85rem;
 }
 
-main {
-    flex-direction: row;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    
-}
-
-.pasos {
-    width: 700px;
-}
-
-.pasos img {
-    display: block;
-    transition: all 0.3s ease-in;
-}
-
-/* .pasos img:hover {
-    transform: scale(1.2);
-} */
-
-
-/* Carrusel imágenes */
-.slider {
+.pasos .slider {
     overflow: hidden;
-    width: 65%; 
+    width: 65%;
     margin: auto;
 }
 
-.slider--inner {
+.pasos .slider--inner {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-
-    transition: all 0.3s ease-in;
-
     overflow-x: scroll;
     scroll-snap-type: x mandatory;
-
     border-radius: 5px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
 }
 
-/* Aplicamos un ratio centramos desde el centro. Por si la imagenes no fuesen 1/1 */
-.slider--inner img {
-    aspect-ratio: 1 / 1; 
+.pasos .slider--inner img {
+    aspect-ratio: 1 / 1;
     object-fit: cover;
-
     width: 100%;
-    min-width: 100%; 
-    transition: all 0.5s ease-in-out;
-
+    min-width: 100%;
     scroll-snap-align: center;
-} 
-
-
-.thumbs-container {
-    display: flex;
-    gap: 8px;
-
-    width: 100%;
-    max-width: 65%;
-    margin: auto;
-    margin-top: 15px;
-    overflow-x: auto;
-
 }
 
-.thumb {
-    /* width: 70px; */
+.pasos .thumbs-container {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 65%;
+    margin: 15px auto 0;
+    overflow-x: auto;
+}
+
+.pasos .thumb {
     width: 70px;
     object-fit: cover;
     border-radius: 4px;
@@ -89,52 +470,7 @@ main {
     transition: 0.3s;
 }
 
-.thumbs-container .thumb:hover {
-    opacity: 0.9;
-    transform: scale(1.05);
-}
-
-.thumbs-container .thumb.active {
+.pasos .thumb.active {
     opacity: 1;
-    transform: scale(1.05);
     outline: 2px solid #fff;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
-}
-
-
-
-/* .controls {
-    width: 100%;
-
-    display: flex;
-    justify-content: space-between;
-    transform: translateY(-50%);
-}
-
-.controls button {
-    background-color: #392d13;
-    color: white;
-    border: none;
-    padding: 2% 5%;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.controls button:hover {
-    background-color: #31260f;
-    transform: scale(1.1);
-}
-
-.controls button:active {
-    background-color: #261d0b;
-    transform: scale(0.95);
-} */
-
-
-@media (max-width: 768px) {
-    .thumb {
-        width: 50px;
-    }
 }

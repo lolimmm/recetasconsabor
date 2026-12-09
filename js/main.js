@@ -411,29 +411,53 @@ function inicializarMenuHamburger() {
    CARRUSEL DE IMÁGENES
    ========================================================= */
 
-// Activa el carrusel de fotos de las páginas de receta.
+// Activa el carrusel de fotos de las páginas de receta (miniaturas,
+// deslizamiento táctil y botones anterior/siguiente si existen).
 // Si la página no tiene carrusel (por ejemplo, el index), no hace nada.
 function inicializarCarrusel() {
     const slider = document.querySelector(".slider--inner");
     if (!slider) return;
 
+    const totalFotos = slider.querySelectorAll("img").length;
     const thumbs = document.querySelectorAll(".thumb");
+    const btnPrev = document.querySelector(".slider-prev");
+    const btnNext = document.querySelector(".slider-next");
+
+    const irAFoto = (indice) => {
+        if (!totalFotos) return;
+        const destino = (indice + totalFotos) % totalFotos;
+        slider.scrollTo({
+            left: slider.clientWidth * destino,
+            behavior: "smooth"
+        });
+    };
+
+    const indiceActual = () =>
+        slider.clientWidth ? Math.round(slider.scrollLeft / slider.clientWidth) : 0;
 
     // Al pulsar una miniatura, desplaza el carrusel hasta esa foto
     thumbs.forEach(t => {
         t.addEventListener("click", () => {
-            slider.scrollTo({
-                left: slider.clientWidth * t.dataset.index,
-                behavior: "smooth"
-            });
+            irAFoto(Number(t.dataset.index));
         });
     });
 
+    // Botones anterior / siguiente (si la receta los incluye)
+    if (btnPrev) {
+        btnPrev.addEventListener("click", () => irAFoto(indiceActual() - 1));
+    }
+    if (btnNext) {
+        btnNext.addEventListener("click", () => irAFoto(indiceActual() + 1));
+    }
+
     // Resalta la miniatura de la foto que se está viendo
     function updateActiveThumb() {
-        const index = Math.round(slider.scrollLeft / slider.clientWidth);
-        thumbs.forEach(t => t.classList.remove("active"));
-        if (thumbs[index]) thumbs[index].classList.add("active");
+        const index = indiceActual();
+        thumbs.forEach((t, i) => {
+            const activa = i === index;
+            t.classList.toggle("active", activa);
+            t.setAttribute("aria-selected", String(activa));
+        });
     }
 
     // Al deslizar el carrusel, actualiza la miniatura (espera 100 ms a que pare)
