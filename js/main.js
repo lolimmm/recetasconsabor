@@ -113,11 +113,19 @@ function pintarTarjetas(lista = RECETAS) {
     const contenedor = document.getElementById("lista-recetas");
     if (!contenedor) return;
 
-    contenedor.innerHTML = lista.map(r => `
+    contenedor.innerHTML = lista.map(r => {
+        // Si una receta no tiene imagen, mostramos un respaldo limpio con el gorro de chef
+        const media = r.imagen
+            ? `<img src="${BASE}${r.imagen}" alt="${r.titulo}" class="receta-card-img" loading="lazy">`
+            : `<div class="receta-card-placeholder" aria-hidden="true">
+                   <img src="${BASE}images/chef-hat.png" alt="" class="receta-card-placeholder-icon">
+               </div>`;
+
+        return `
         <article class="receta-card">
             <a href="${enlaceReceta(r)}" class="receta-card-link">
                 <div class="receta-card-media">
-                    <img src="${BASE}${r.imagen}" alt="${r.titulo}" class="receta-card-img" loading="lazy">
+                    ${media}
                 </div>
                 <div class="receta-card-body">
                     <div class="receta-card-info">
@@ -127,8 +135,8 @@ function pintarTarjetas(lista = RECETAS) {
                     <span class="receta-card-cta">Ver receta <span class="receta-card-flecha" aria-hidden="true">→</span></span>
                 </div>
             </a>
-        </article>`
-    ).join("");
+        </article>`;
+    }).join("");
 }
 
 // Activa los botones de filtro por categoría en index.html:
@@ -411,62 +419,82 @@ function inicializarMenuHamburger() {
    CARRUSEL DE IMÁGENES
    ========================================================= */
 
-// Activa el carrusel de fotos de las páginas de receta (miniaturas,
-// deslizamiento táctil y botones anterior/siguiente si existen).
-// Si la página no tiene carrusel (por ejemplo, el index), no hace nada.
+// Activa todas las galerías/carruseles de la página adaptándose a 0, 1 o varias fotos:
+// - 0 fotos: oculta el bloque completo de galería (sin huecos en blanco).
+// - 1 foto:  oculta flechas y miniaturas, dejando solo la imagen encuadrada.
+// - 2+ fotos: carrusel completo con flechas circulares, miniaturas y deslizamiento.
 function inicializarCarrusel() {
-    const slider = document.querySelector(".slider--inner");
-    if (!slider) return;
+    const galerias = document.querySelectorAll(".receta-galeria");
+    if (!galerias.length) return;
 
-    const totalFotos = slider.querySelectorAll("img").length;
-    const thumbs = document.querySelectorAll(".thumb");
-    const btnPrev = document.querySelector(".slider-prev");
-    const btnNext = document.querySelector(".slider-next");
+    galerias.forEach(galeria => {
+        const slider = galeria.querySelector(".slider--inner");
+        const imagenes = slider ? slider.querySelectorAll("img") : [];
+        const totalFotos = imagenes.length;
 
-    const irAFoto = (indice) => {
-        if (!totalFotos) return;
-        const destino = (indice + totalFotos) % totalFotos;
-        slider.scrollTo({
-            left: slider.clientWidth * destino,
-            behavior: "smooth"
+        // Caso 0 imágenes: ocultar la galería completa
+        if (!slider || totalFotos === 0) {
+            galeria.setAttribute("hidden", "");
+            return;
+        }
+
+        const thumbsContainer = galeria.querySelector(".thumbs-container");
+        const thumbs = galeria.querySelectorAll(".thumb");
+        const btnPrev = galeria.querySelector(".slider-prev");
+        const btnNext = galeria.querySelector(".slider-next");
+
+        // Caso 1 sola imagen: ocultar flechas y miniaturas
+        if (totalFotos === 1) {
+            if (btnPrev) btnPrev.setAttribute("hidden", "");
+            if (btnNext) btnNext.setAttribute("hidden", "");
+            if (thumbsContainer) thumbsContainer.setAttribute("hidden", "");
+            return;
+        }
+
+        const irAFoto = (indice) => {
+            const destino = (indice + totalFotos) % totalFotos;
+            slider.scrollTo({
+                left: slider.clientWidth * destino,
+                behavior: "smooth"
+            });
+        };
+
+        const indiceActual = () =>
+            slider.clientWidth ? Math.round(slider.scrollLeft / slider.clientWidth) : 0;
+
+        // Al pulsar una miniatura, desplaza el carrusel hasta esa foto
+        thumbs.forEach(t => {
+            t.addEventListener("click", () => {
+                irAFoto(Number(t.dataset.index));
+            });
         });
-    };
 
-    const indiceActual = () =>
-        slider.clientWidth ? Math.round(slider.scrollLeft / slider.clientWidth) : 0;
+        // Botones anterior / siguiente
+        if (btnPrev) {
+            btnPrev.addEventListener("click", () => irAFoto(indiceActual() - 1));
+        }
+        if (btnNext) {
+            btnNext.addEventListener("click", () => irAFoto(indiceActual() + 1));
+        }
 
-    // Al pulsar una miniatura, desplaza el carrusel hasta esa foto
-    thumbs.forEach(t => {
-        t.addEventListener("click", () => {
-            irAFoto(Number(t.dataset.index));
+        // Resalta la miniatura de la foto que se está viendo
+        function updateActiveThumb() {
+            const index = indiceActual();
+            thumbs.forEach((t, i) => {
+                const activa = i === index;
+                t.classList.toggle("active", activa);
+                t.setAttribute("aria-selected", String(activa));
+            });
+        }
+
+        // Al deslizar el carrusel, actualiza la miniatura (espera 100 ms a que pare)
+        slider.addEventListener("scroll", () => {
+            clearTimeout(slider._scrollTimer);
+            slider._scrollTimer = setTimeout(updateActiveThumb, 100);
         });
+
+        updateActiveThumb();
     });
-
-    // Botones anterior / siguiente (si la receta los incluye)
-    if (btnPrev) {
-        btnPrev.addEventListener("click", () => irAFoto(indiceActual() - 1));
-    }
-    if (btnNext) {
-        btnNext.addEventListener("click", () => irAFoto(indiceActual() + 1));
-    }
-
-    // Resalta la miniatura de la foto que se está viendo
-    function updateActiveThumb() {
-        const index = indiceActual();
-        thumbs.forEach((t, i) => {
-            const activa = i === index;
-            t.classList.toggle("active", activa);
-            t.setAttribute("aria-selected", String(activa));
-        });
-    }
-
-    // Al deslizar el carrusel, actualiza la miniatura (espera 100 ms a que pare)
-    slider.addEventListener("scroll", () => {
-        clearTimeout(slider._scrollTimer);
-        slider._scrollTimer = setTimeout(updateActiveThumb, 100);
-    });
-
-    updateActiveThumb();
 }
 
 

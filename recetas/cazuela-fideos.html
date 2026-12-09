@@ -53,36 +53,28 @@
     }
     </script>
 
-    <link rel="stylesheet" href="../css/style.css?v=14">
-    <link rel="stylesheet" href="../css/recetas.css?v=7">
+    <link rel="stylesheet" href="../css/style.css?v=15">
+    <link rel="stylesheet" href="../css/recetas.css?v=9">
 </head>
 
 <body>
-    <!-- Cabecera -->
+    <!-- Cabecera compartida (components/header.html) -->
     <header id="header"></header>
 
-    <a name="pasos"></a>
- 
-    <!-- Contenedor principal -->
-    <main class="contenedor">
-        <div class="pasos">
-            <div>
-                <h2>Cazuela de fideos</h2>
+    <!-- Ficha de receta -->
+    <main class="receta-pagina" id="pasos">
+        <!-- Barra superior: enlace de vuelta y categoría -->
+        <div class="receta-topbar">
+            <a href="../index.html#recetas" class="receta-volver">
+                <span aria-hidden="true">←</span> Volver a recetas
+            </a>
+            <span class="receta-categoria">Guiso</span>
+        </div>
 
-                <!-- Carrusel imágenes -->
-                <div class="slider">
-                    <div class="slider--inner">
-                        <img src="../images/cazuela-fideos.jpg" alt="Cazuela de fideos">
-                    </div>
-                </div>
-
-                <!-- Miniaturas -->
-                <div class="thumbs-container">
-                    <img class="thumb" data-index="0" src="../images/cazuela-fideos.jpg" alt="Cazuela de fideos">
-                </div>
-
-
-                <h3>Descripción</h3>
+        <!-- Cabecera de la receta: título y descripción -->
+        <header class="receta-cabecera">
+            <h1 class="receta-titulo">Cazuela de fideos</h1>
+            <div class="receta-descripcion">
                 <p>La cazuela de fideos es uno de los tipos de cazuela de la cocina tradicional malagueña, muy típico en zonas del Guadalhorce de Pizarra y Coín.</p>
                 <p>Desde el punto de vista nutricional, es un plato equilibrado:</p>
                 <ul>
@@ -92,11 +84,39 @@
                     <li>Aceite de oliva y ajo: grasas saludables con propiedades antiinflamatorias y cardioprotectoras.</li>
                 </ul>
             </div>
-        </div>
+        </header>
 
-        <div class="pasos">
-            <h3>Ingredientes</h3>
-            <ul>
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de Cazuela de fideos">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/cazuela-fideos.jpg" alt="Cazuela de fideos">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de Cazuela de fideos">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/cazuela-fideos.jpg" alt="Cazuela de fideos">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes">Ingredientes</h2>
+                <ul class="lista-ingredientes">
                 <li>Gamba blanca</li>
                 <li>¼ de almejas</li>
                 <li>Boquerones limpios sin espinas (opcional) ¼ aprox.</li>
@@ -113,13 +133,16 @@
                 <li>Sal</li>
                 <li>Unos 2 l. de agua</li>
             </ul>
+            </aside>
 
-            <h3>Pasos</h3>
-            <ul>
+            <div class="receta-elaboraciones">
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos">Preparación</h2>
+                <ul class="pasos-previos">
                 <li>Dejamos las almejas, unos 20 minutos en un recipiente con agua y sal para que suelten la arena.</li>
                 <li>En una cacerola ponemos a hervir el agua y las cabezas de las gambas.</li>
             </ul>
-            <ol>
+                <ol class="lista-pasos">
                 <li>Añadimos un poco de aceite a la cacerola y hacemos el sofrito (tomate, pimiento, cebolla).</li>
                 <li>Después, un poco antes de apartarlo y a fuego más bajo, se le añade el pimiento molido, dejamos sofriendo sobre 1 minuto. </li>
                 <li>Trituramos el sofrito y vertemos nuevamente a la cacerola.</li>
@@ -134,14 +157,14 @@
                 </li>
                 <li>Unos 5 minutos antes de apagar el fuego echar las gambas peladas y los boquerones.</li>
             </ol>
-        </div>
+            </section>
 
-        <div class="pasos">
-            <h3>Pasos (Thermomix)</h3>
-            <ul>
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos-extra">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos-extra">Preparación en Thermomix</h2>
+                <ul class="pasos-previos">
                 <li>Dejamos las almejas, unos 20 minutos en un recipiente con agua y sal para que suelten la arena.</li>
             </ul>
-            <ol>
+                <ol class="lista-pasos">
                 <li>Añadimos en thermomix la verdura (tomate, pimientos, cebolla) para hacer el frito, 7-10 minutos, varoma, velocidad 2.</li>
                 <li>Agregar el pimiento molido 1 minuto, 90°, velocidad 2.</li>
                 <li>Cuando haya bajado la temperatura triturar 1:30 minuto, velocidad progresiva 5-10.</li>
@@ -155,14 +178,15 @@
                     ó 10 minutos añadir los fideos y mantener unos 12 minutos más o el tiempo que indique el fabricante.</li>
                 <li>Unos 5 minutos antes de apagar el fuego echar las gambas peladas y los boquerones.</li>
             </ol>
+            </section>
+            </div>
         </div>
     </main>
 
-    <footer>
-        <a href=""></a>
-    </footer>
-    
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
     <!-- JavaScript -->
-    <script src="../js/main.js?v=12"></script>
+    <script src="../js/main.js?v=14"></script>
 </body>
 </html>

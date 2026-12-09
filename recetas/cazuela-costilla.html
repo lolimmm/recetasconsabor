@@ -51,68 +51,109 @@
     }
     </script>
 
-    <link rel="stylesheet" href="../css/style.css?v=14">
-    <link rel="stylesheet" href="../css/recetas.css?v=7">
+    <link rel="stylesheet" href="../css/style.css?v=15">
+    <link rel="stylesheet" href="../css/recetas.css?v=9">
 </head>
 
 <body>
-    <!-- Cabecera -->
+    <!-- Cabecera compartida (components/header.html) -->
     <header id="header"></header>
 
-    <a name="pasos"></a>
- 
-    <!-- Contenedor principal -->
-    <main class="contenedor">
-        <div class="pasos">
-            <div>
-                <h2>Cazuela de patatas (con costilla)</h2>
-                <!-- <img src="../images/cazuela-costilla.jpg" alt="Cazuela de patatas con costilla" width="65%"> -->
+    <!-- Ficha de receta -->
+    <main class="receta-pagina" id="pasos">
+        <!-- Barra superior: enlace de vuelta y categoría -->
+        <div class="receta-topbar">
+            <a href="../index.html#recetas" class="receta-volver">
+                <span aria-hidden="true">←</span> Volver a recetas
+            </a>
+            <span class="receta-categoria">Guiso</span>
+        </div>
 
-                <!-- Carrusel imágenes -->
-                <div class="slider">
-                    <div class="slider--inner">
-                        <img src="../images/cazuela-costilla.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-1.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-4.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-5.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-6.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-8.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-9.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-10.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-12.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-13.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-17.jpg" alt="Cazuela de patatas con costilla">
-                        <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-18.jpg" alt="Cazuela de patatas con costilla">
-                    </div>
-                </div>
-                
-                <!-- Miniaturas -->
-                <div class="thumbs-container">
-                    <img class="thumb" data-index="0" src="../images/cazuela-costilla.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="1" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-1.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="2" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-4.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="3" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-5.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="4" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-6.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="5" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-8.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="6" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-9.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="7" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-10.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="8" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-12.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="9" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-13.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="10" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-17.jpg" alt="Cazuela de patatas con costilla">
-                    <img class="thumb" data-index="11" src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-18.jpg" alt="Cazuela de patatas con costilla">
-                </div>
-
-
-                <h3>Descripción</h3>
+        <!-- Cabecera de la receta: título y descripción -->
+        <header class="receta-cabecera">
+            <h1 class="receta-titulo">Cazuela de patatas (con costilla)</h1>
+            <div class="receta-descripcion">
                 <p>Esta cazuela de patatas con costilla de cerdo es un plato completo y reconfortante, ideal para disfrutar en familia.</p>
                 <p>Aporta proteínas de alta calidad gracias a la carne, carbohidratos complejos de las patatas y un buen equilibrio de vitaminas y minerales procedentes de las verduras como la zanahoria, el tomate y el pimiento.</p>
                 <p>Rica en vitamina A, C, B6, hierro y potasio, es una receta sabrosa que también ayuda a mantener la energía y el sistema inmunológico en forma.</p>
             </div>
-        </div>
+        </header>
 
-        <div class="pasos">
-            <h3>Ingredientes</h3>
-            <ul>
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de Cazuela de patatas (con costilla)">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/cazuela-costilla.jpg" alt="Cazuela de patatas con costilla">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-1.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-4.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-5.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-6.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-8.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-9.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-10.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-12.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-13.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-17.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-18.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de Cazuela de patatas (con costilla)">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/cazuela-costilla.jpg" alt="Cazuela de patatas con costilla">
+                </button>
+                <button type="button" class="thumb" data-index="1" role="tab" aria-selected="false" aria-label="Ver foto 2">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-1.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="2" role="tab" aria-selected="false" aria-label="Ver foto 3">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-4.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="3" role="tab" aria-selected="false" aria-label="Ver foto 4">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-5.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="4" role="tab" aria-selected="false" aria-label="Ver foto 5">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-6.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="5" role="tab" aria-selected="false" aria-label="Ver foto 6">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-8.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="6" role="tab" aria-selected="false" aria-label="Ver foto 7">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-9.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="7" role="tab" aria-selected="false" aria-label="Ver foto 8">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-10.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="8" role="tab" aria-selected="false" aria-label="Ver foto 9">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-12.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="9" role="tab" aria-selected="false" aria-label="Ver foto 10">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-13.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="10" role="tab" aria-selected="false" aria-label="Ver foto 11">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-17.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="11" role="tab" aria-selected="false" aria-label="Ver foto 12">
+                    <img src="../images/cazuela-patatas-costilla/cazuela-patatas-costilla-18.jpg" alt="Cazuela de patatas con costilla" loading="lazy">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes">Ingredientes</h2>
+                <ul class="lista-ingredientes">
                 <li>Costilla (½ kilo aprox.)</li>
                 <li>1 tomate</li>
                 <li>1 pimiento</li>
@@ -129,9 +170,11 @@
                 <li>Vino 200 ml</li>
                 <li>agua (1,5 l. - 1,7 l. aprox.)</li>
             </ul>
+            </aside>
 
-            <h3>Pasos</h3>
-            <ol>
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos">Preparación</h2>
+                <ol class="lista-pasos">
                 <li>Se morea la carne en la olla, y se reserva en otro recipiente.</li>
                 <li>En la misma olla ponemos un poco de aceite y se hace el sofrito (tomate, pimiento, cebolla,
                     ajo), se deja unos 10 minutos a fuego medio. Después, un poco antes de apartarlo y a fuego
@@ -145,24 +188,25 @@
                 </li>
                 <li>Seguidamente se le añade el agua y dejamos el tiempo necesario para que la costilla se
                     cocine, dependiendo si se usa olla express o convencional:
-                </li>
+                
                     <ul>
                         <li> En la olla express lo dejamos hirviendo unos 25 minutos.</li>
                         <li>En la olla convencional lo dejamos el tiempo necesario hasta que la costilla esté tierna.</li>
                     </ul>
+                    </li>
                 <li>Por último añadimos las patatas cortadas en trozos (chascadas), la pimienta molida y el
                     azafrán, lo dejamos hirviendo a fuego medio hasta que las patatas estén tiernas (una media
                     hora según sean las patatas).
                 </li>
             </ol>
+            </section>
         </div>
     </main>
 
-    <footer>
-        <a href=""></a>
-    </footer>
-    
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
     <!-- JavaScript -->
-    <script src="../js/main.js?v=12"></script>
+    <script src="../js/main.js?v=14"></script>
 </body>
 </html>

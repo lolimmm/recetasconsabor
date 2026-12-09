@@ -49,58 +49,89 @@
     }
     </script>
 
-    <link rel="stylesheet" href="../css/style.css?v=14">
-    <link rel="stylesheet" href="../css/recetas.css?v=7">
+    <link rel="stylesheet" href="../css/style.css?v=15">
+    <link rel="stylesheet" href="../css/recetas.css?v=9">
 </head>
 
 <body>
-    <!-- Cabecera -->
+    <!-- Cabecera compartida (components/header.html) -->
     <header id="header"></header>
 
-    <a name="pasos"></a>
- 
-    <!-- Contenedor principal -->
-    <main class="contenedor">
-        <!-- Gazpachuelo (con pescado) -->
-        <div class="pasos">
-            <div>
-                <h2>Gazpachuelo (con pescado)</h2>
-                <!-- <img src="../images/gazpachuelo.png" alt="Gazpachuelo" width="65%"> -->
+    <!-- Ficha de receta -->
+    <main class="receta-pagina" id="pasos">
+        <!-- Barra superior: enlace de vuelta y categoría -->
+        <div class="receta-topbar">
+            <a href="../index.html#recetas" class="receta-volver">
+                <span aria-hidden="true">←</span> Volver a recetas
+            </a>
+            <span class="receta-categoria">Sopa</span>
+        </div>
 
-                <div class="slider">
-                    <div class="slider--inner">
-                        <img src="../images/gazpachuelo.png" alt="Gazpachuelo">
-                        <img src="../images/gazpachuelo/gazpachuelo-varias.jpg" alt="Gazpachuelo">
-                        <img src="../images/gazpachuelo/gazpachuelo5.jpg" alt="Gazpachuelo">
-                        <img src="../images/gazpachuelo/gazpachuelo6.jpg" alt="Gazpachuelo">
-                        <img src="../images/gazpachuelo/gazpachuelo7.jpg" alt="Gazpachuelo">
-                        <img src="../images/gazpachuelo/gazpachuelo8.jpg" alt="Gazpachuelo">
-                        <img src="../images/gazpachuelo/gazpachuelo9.jpg" alt="Gazpachuelo">
-                    </div>
-                </div>
-                
-                <!-- Miniaturas -->
-                <div class="thumbs-container">
-                    <img class="thumb" data-index="0" src="../images/gazpachuelo.png" alt="Gazpachuelo">
-                    <img class="thumb" data-index="1" src="../images/gazpachuelo/gazpachuelo-varias.jpg" alt="Gazpachuelo">
-                    <img class="thumb" data-index="2" src="../images/gazpachuelo/gazpachuelo5.jpg" alt="Gazpachuelo">
-                    <img class="thumb" data-index="3" src="../images/gazpachuelo/gazpachuelo6.jpg" alt="Gazpachuelo">
-                    <img class="thumb" data-index="4" src="../images/gazpachuelo/gazpachuelo7.jpg" alt="Gazpachuelo">
-                    <img class="thumb" data-index="5" src="../images/gazpachuelo/gazpachuelo8.jpg" alt="Gazpachuelo">
-                    <img class="thumb" data-index="6" src="../images/gazpachuelo/gazpachuelo9.jpg" alt="Gazpachuelo">
-                </div>
-
-                <h3>Descripción</h3>
+        <!-- Cabecera de la receta: título y descripción -->
+        <header class="receta-cabecera">
+            <h1 class="receta-titulo">Gazpachuelo (con pescado)</h1>
+            <div class="receta-descripcion">
                 <p>El gazpachuelo es una de las recetas más tradicionales de Málaga. Existen muchas versiones, todas con un magnífico sabor, suavidad y cremosidad.</p>
                 <p>El gazpachuelo malagueño tiene su origen entre los pescadores de la región. Elaboraban un caldo de pescado al que agregaban patata y daban sabor incorporando mayonesa.</p>
                 <p>Se le añade clara de huevo, pescado blanco, almejas, gambas... manteniendo el color blanco que tanto la caracteriza.</p>
-                
             </div>
-        </div>
+        </header>
 
-        <div class="pasos">
-            <h3>Ingredientes</h3>
-            <ul>
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de Gazpachuelo (con pescado)">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/gazpachuelo.png" alt="Gazpachuelo">
+                    <img src="../images/gazpachuelo/gazpachuelo-varias.jpg" alt="Gazpachuelo" loading="lazy">
+                    <img src="../images/gazpachuelo/gazpachuelo5.jpg" alt="Gazpachuelo" loading="lazy">
+                    <img src="../images/gazpachuelo/gazpachuelo6.jpg" alt="Gazpachuelo" loading="lazy">
+                    <img src="../images/gazpachuelo/gazpachuelo7.jpg" alt="Gazpachuelo" loading="lazy">
+                    <img src="../images/gazpachuelo/gazpachuelo8.jpg" alt="Gazpachuelo" loading="lazy">
+                    <img src="../images/gazpachuelo/gazpachuelo9.jpg" alt="Gazpachuelo" loading="lazy">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de Gazpachuelo (con pescado)">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/gazpachuelo.png" alt="Gazpachuelo">
+                </button>
+                <button type="button" class="thumb" data-index="1" role="tab" aria-selected="false" aria-label="Ver foto 2">
+                    <img src="../images/gazpachuelo/gazpachuelo-varias.jpg" alt="Gazpachuelo" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="2" role="tab" aria-selected="false" aria-label="Ver foto 3">
+                    <img src="../images/gazpachuelo/gazpachuelo5.jpg" alt="Gazpachuelo" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="3" role="tab" aria-selected="false" aria-label="Ver foto 4">
+                    <img src="../images/gazpachuelo/gazpachuelo6.jpg" alt="Gazpachuelo" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="4" role="tab" aria-selected="false" aria-label="Ver foto 5">
+                    <img src="../images/gazpachuelo/gazpachuelo7.jpg" alt="Gazpachuelo" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="5" role="tab" aria-selected="false" aria-label="Ver foto 6">
+                    <img src="../images/gazpachuelo/gazpachuelo8.jpg" alt="Gazpachuelo" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="6" role="tab" aria-selected="false" aria-label="Ver foto 7">
+                    <img src="../images/gazpachuelo/gazpachuelo9.jpg" alt="Gazpachuelo" loading="lazy">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes">Ingredientes</h2>
+                <ul class="lista-ingredientes">
                 <li>1 k. aprox. de patatas</li>
                 <li>1,2 l. aprox. de agua (+ 200 ml. para diluir la mayonesa)</li>
                 <li>Aceite de oliva (AOVE) 300 ml. aprox.</li>
@@ -110,16 +141,19 @@
                 <li>Una rosada (700gr - 1k) cortada en trozos</li>
                 <li>Gambas (300gr. aprox.)</li>
             </ul>
+            </aside>
 
-            <h3>Preparación</h3>
-            <ol>
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos">Preparación</h2>
+                <ol class="lista-pasos">
                 <li>En una cacerola ponemos el agua a hervir junto a las patatas cortadas en rodajas. Lo dejamos hirviendo a fuego medio hasta que las patatas estén cocidas.</li>
-                <li>Mientras tanto separamos las claras de las yemas.</li>
+                <li>Mientras tanto separamos las claras de las yemas.
                 <ul>
                     <li>Reservamos las claras.</li>
                     <li>Con las yemas hacemos la mayonesa (a mano, batidora, thermomix…). Una vez tengamos la mayonesa, cogemos los 200 ml. de agua fría y poco a poco la vamos añadiendo a la mayonesa, 
                         mezclando de forma suave hasta conseguir que la mayonesa esté diluida. Reservamos.</li>
                 </ul>
+                    </li>
                 <li>Una vez las patatas estén cocidas (10-12 minutos), añadimos la rosada, las gambas y la sal. Le dejamos que dé un hervor y comprobamos que la rosada se haya cocido.</li>
                 <li>A continuación añadimos las claras de huevo,  tapamos, retiramos del fuego y reservamos (con el calor de la olla se van cociendo las claras).</li>
                 <li>Esperamos unos minutos que haya reducido el calor de la cacerola.</li>
@@ -127,35 +161,52 @@
                     Dejamos sin mover hasta que pase un rato o se vaya a servir (cuidado que al añadir la mayonesa se puede cortar).</li>
                 
             </ol>
+            </section>
         </div>
 
-        <!-- Gazpachuelo (sin pescado) -->
-        <div class="pasos">
-            <div>
-                <h2>Gazpachuelo (sin pescado)</h2>
-                <!-- <img src="../images/gazpachuelo.png" alt="Gazpachuelo" width="65%"> -->
-
-                <div class="slider">
-                    <div class="slider--inner">
-                        <img src="../images/gazpachuelo.png" alt="Gazpachuelo">
-                    </div>
-                </div>
-                <div class="controls">
-                    <button id="prev">←</button>
-                    <button id="next">→</button>
-                </div>
-
-                <h3>Descripción</h3>
+        <!-- Segunda variante -->
+        <section class="receta-variante" aria-label="Variante sin pescado">
+        <!-- Cabecera de la receta: título y descripción -->
+        <header class="receta-cabecera">
+            <h2 class="receta-variante-titulo">Gazpachuelo (sin pescado)</h2>
+            <div class="receta-descripcion">
                 <p>El gazpachuelo es una de las recetas más tradicionales de Málaga. Existen muchas versiones, todas con un magnífico sabor, suavidad y cremosidad.</p>
                 <p>El gazpachuelo malagueño tiene su origen entre los pescadores de la región. Elaboraban un caldo de pescado al que agregaban patata y daban sabor incorporando mayonesa.</p>
                 <p>Se le añade clara de huevo, pescado blanco, almejas, gambas... manteniendo el color blanco que tanto la caracteriza.</p>
-                
             </div>
-        </div>
+        </header>
 
-        <div class="pasos">
-            <h3>Ingredientes</h3>
-            <ul>
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de Gazpachuelo (sin pescado)">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/gazpachuelo.png" alt="Gazpachuelo">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de Gazpachuelo (sin pescado)">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/gazpachuelo.png" alt="Gazpachuelo">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes-sin-pescado">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes-sin-pescado">Ingredientes</h2>
+                <ul class="lista-ingredientes">
                 <li>1 k. aprox. de patatas</li>
                 <li>1,2 l. aprox. de agua (+ 200 ml. para diluir la mayonesa)</li>
                 <li>Aceite de oliva (AOVE) 300 ml. aprox.</li>
@@ -164,30 +215,34 @@
                 <li>Sal</li>
                 <li>(Opcional) Pan del día anterior (cortado en trozos)</li>
             </ul>
+            </aside>
 
-            <h3>Pasos</h3>
-            <ol>
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos-sin-pescado">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos-sin-pescado">Preparación</h2>
+                <ol class="lista-pasos">
                 <li>En una cacerola ponemos el agua a hervir junto a las patatas cortadas en rodajas. Lo dejamos hirviendo a fuego medio hasta que las patatas estén cocidas.</li>
-                <li>Mientras tanto separamos las claras de las yemas.</li>
+                <li>Mientras tanto separamos las claras de las yemas.
                 <ul>
                     <li>Reservamos las claras.</li>
                     <li>Con las yemas hacemos la mayonesa (a mano, batidora, thermomix…). Una vez tengamos la mayonesa, cogemos los 200 ml. de agua fría y poco a poco la vamos añadiendo a la mayonesa, 
                         mezclando de forma suave hasta conseguir que la mayonesa esté diluida. Reservamos.</li>
                 </ul>
+                    </li>
                 <li>Una vez las patatas estén cocidas (10-12 minutos), añadimos las claras de huevo, después añadimos el pan y tapamos, retiramos del fuego y reservamos (con el calor de la olla se van cociendo las claras).</li>
                 <li>Esperamos unos minutos que haya reducido el calor de la cacerola.</li>
                 <li>Después añadimos la mayonesa diluida, esto hay que hacerlo poco a poco y sin mover para evitar que la mahonesa se corte.  
                     Dejamos sin mover hasta que pase un rato o se vaya a servir (cuidado que al añadir la mayonesa se puede cortar).</li>
                 
             </ol>
+            </section>
         </div>
+        </section>
     </main>
 
-    <footer>
-        <a href=""></a>
-    </footer>
-    
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
     <!-- JavaScript -->
-    <script src="../js/main.js?v=12"></script>
+    <script src="../js/main.js?v=14"></script>
 </body>
 </html>

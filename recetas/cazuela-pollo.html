@@ -57,44 +57,65 @@
     }
     </script>
 
-    <link rel="stylesheet" href="../css/style.css?v=14">
-    <link rel="stylesheet" href="../css/recetas.css?v=7">
+    <link rel="stylesheet" href="../css/style.css?v=15">
+    <link rel="stylesheet" href="../css/recetas.css?v=9">
 </head>
 
 <body>
-    <!-- Cabecera -->
+    <!-- Cabecera compartida (components/header.html) -->
     <header id="header"></header>
 
-    <a name="pasos"></a>
- 
-    <!-- Contenedor principal -->
-    <main class="contenedor">
-        <div class="pasos">
-            <div>
-                <h2>Cazuela de patatas (con pollo)</h2>
-                
-                <!-- Carrusel imágenes -->
-                <div class="slider">
-                    <div class="slider--inner">
-                        <img src="../images/cazuela-pollo.png" alt="Cazuela de patatas con pollo">
-                    </div>
-                </div>
+    <!-- Ficha de receta -->
+    <main class="receta-pagina" id="pasos">
+        <!-- Barra superior: enlace de vuelta y categoría -->
+        <div class="receta-topbar">
+            <a href="../index.html#recetas" class="receta-volver">
+                <span aria-hidden="true">←</span> Volver a recetas
+            </a>
+            <span class="receta-categoria">Guiso</span>
+        </div>
 
-                <!-- Miniaturas -->
-                <div class="thumbs-container">
-                    <img class="thumb" data-index="0" src="../images/cazuela-pollo.png" alt="Cazuela de patatas con pollo">
-                </div>
-
-                <h3>Descripción</h3>
+        <!-- Cabecera de la receta: título y descripción -->
+        <header class="receta-cabecera">
+            <h1 class="receta-titulo">Cazuela de patatas (con pollo)</h1>
+            <div class="receta-descripcion">
                 <p>Esta cazuela de patatas con pollo es un plato completo, sabroso y nutritivo.</p>
                 <p>El pollo aporta proteínas magras de alta calidad, mientras que las patatas y zanahorias ofrecen energía, fibra y vitaminas como la A, B6 y C.</p>
                 <p>Las almendras y verduras añaden minerales como el potasio, fósforo y hierro, haciendo de esta receta una opción equilibrada y reconfortante.</p>
             </div>
-        </div>
+        </header>
 
-        <div class="pasos">
-            <h3>Ingredientes</h3>
-            <ul>
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de Cazuela de patatas (con pollo)">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/cazuela-pollo.png" alt="Cazuela de patatas con pollo">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de Cazuela de patatas (con pollo)">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/cazuela-pollo.png" alt="Cazuela de patatas con pollo">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes">Ingredientes</h2>
+                <ul class="lista-ingredientes">
                 <li>Medio pollo troceado</li>
                 <li>Pan (una rebanada)</li>
                 <li>Almendras</li>
@@ -113,17 +134,20 @@
                 <li>Vino 200 ml</li>
                 <li>agua (1,8 l. aprox.)</li>
             </ul>
+            </aside>
 
-            <h3>Pasos</h3>
-            <ol>
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos">Preparación</h2>
+                <ol class="lista-pasos">
                 <li>En una sartén con un poco de aceite, freir las almendras, el ajo y el pan.</li>
-                <li>Una vez el pan esté frito, lo dejamos en un recipiente con agua hasta que se ablande.</li>
+                <li>Una vez el pan esté frito, lo dejamos en un recipiente con agua hasta que se ablande.
                     <ul>
                         <li>Luego, si hemos optado por las pimientas en grano, las machacamos en el mortero junto a las las almendras, el ajo y el pan remojado.<br>
                             O trituramos todo en la batidora en vez del mortero.
                         </li>
                         <li>Se reserva esta mezcla para añadirlo al final, un poco antes de apartarlo del fuego.</li>
                     </ul>
+                    </li>
                 <li>Mientras tanto, en la cacerola morear un poco la carne, retirar y la dejamos reservada en otro recipiente.</li>
                 <li>En la misma cacerola, hacer el sofrito (tomate, pimiento, cebolla, ajo).</li>
                 <li>Añadir el pimentón molido un poco antes de apartar el sofrito, a fuego más suave. Si tiene mucho aceite, se le quita un poco. Se tritura el sofrito por la batidora y se vuelve a añadir a la cacerola.</li>
@@ -132,14 +156,14 @@
                 <li>Por último, cuando las patatas estén tiernas se le añade la mezcla de almendras que tenemos reservada.</li>
                 <li>Se deja cocer un poco a fuego suave, solo unos minutos hasta que la salsa esté a nuestro gusto, esta mezcla se vuelve espesa muy rápido y se puede quemar. Retirar</li>
             </ol>
+            </section>
         </div>
     </main>
 
-    <footer>
-        <a href=""></a>
-    </footer>
-    
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
     <!-- JavaScript -->
-    <script src="../js/main.js?v=12"></script>
+    <script src="../js/main.js?v=14"></script>
 </body>
 </html>

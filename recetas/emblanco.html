@@ -43,52 +43,81 @@
     }
     </script>
 
-    <link rel="stylesheet" href="../css/style.css?v=14">
-    <link rel="stylesheet" href="../css/recetas.css?v=7">
+    <link rel="stylesheet" href="../css/style.css?v=15">
+    <link rel="stylesheet" href="../css/recetas.css?v=9">
 </head>
 
 <body>
-    <!-- Cabecera -->
+    <!-- Cabecera compartida (components/header.html) -->
     <header id="header"></header>
 
-    <a name="pasos"></a>
+    <!-- Ficha de receta -->
+    <main class="receta-pagina" id="pasos">
+        <!-- Barra superior: enlace de vuelta y categoría -->
+        <div class="receta-topbar">
+            <a href="../index.html#recetas" class="receta-volver">
+                <span aria-hidden="true">←</span> Volver a recetas
+            </a>
+            <span class="receta-categoria">Sopa</span>
+        </div>
 
-    <!-- Contenedor principal -->
-    <main class="contenedor">
-        <div class="pasos">
-            <div>
-                <h2>En blanco</h2>
-
-                <div class="slider">
-                    <div class="slider--inner">
-                        <img src="../images/emblanco.jpg" alt="En blanco">
-                        <img src="../images/emblanco/emblanco1.jpg" alt="En blanco">
-                        <img src="../images/emblanco/emblanco2.jpg" alt="En blanco">
-                        <img src="../images/emblanco/emblanco3.jpg" alt="En blanco">
-                        <img src="../images/emblanco/emblanco4.jpg" alt="En blanco">
-                    </div>
-                </div>
-                
-                <!-- Miniaturas -->
-                <div class="thumbs-container">
-                    <img class="thumb" data-index="0" src="../images/emblanco.jpg" alt="En blanco">
-                    <img class="thumb" data-index="1" src="../images/emblanco/emblanco1.jpg" alt="En blanco">
-                    <img class="thumb" data-index="2" src="../images/emblanco/emblanco2.jpg" alt="En blanco">
-                    <img class="thumb" data-index="3" src="../images/emblanco/emblanco3.jpg" alt="En blanco">
-                    <img class="thumb" data-index="4" src="../images/emblanco/emblanco4.jpg" alt="En blanco">
-                </div>
-
-
-                <h3>Descripción</h3>
+        <!-- Cabecera de la receta: título y descripción -->
+        <header class="receta-cabecera">
+            <h1 class="receta-titulo">En blanco</h1>
+            <div class="receta-descripcion">
                 <p>Una de las sopas malagueñas más sencilla y tradicional es sin lugar a dudas el "en blanco". 
                     <br>Se trata de una sopa muy humilde cuya base es un caldo de pescado.</p>
                 <p>Hoy en día solemos utilizar la pescada o la rosada aunque también se puede preparar con jureles o boquerones.</p>
             </div>
-        </div>
+        </header>
 
-        <div class="pasos">
-            <h3>Ingredientes</h3>
-            <ul>
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de En blanco">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/emblanco.jpg" alt="En blanco">
+                    <img src="../images/emblanco/emblanco1.jpg" alt="En blanco" loading="lazy">
+                    <img src="../images/emblanco/emblanco2.jpg" alt="En blanco" loading="lazy">
+                    <img src="../images/emblanco/emblanco3.jpg" alt="En blanco" loading="lazy">
+                    <img src="../images/emblanco/emblanco4.jpg" alt="En blanco" loading="lazy">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de En blanco">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/emblanco.jpg" alt="En blanco">
+                </button>
+                <button type="button" class="thumb" data-index="1" role="tab" aria-selected="false" aria-label="Ver foto 2">
+                    <img src="../images/emblanco/emblanco1.jpg" alt="En blanco" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="2" role="tab" aria-selected="false" aria-label="Ver foto 3">
+                    <img src="../images/emblanco/emblanco2.jpg" alt="En blanco" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="3" role="tab" aria-selected="false" aria-label="Ver foto 4">
+                    <img src="../images/emblanco/emblanco3.jpg" alt="En blanco" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="4" role="tab" aria-selected="false" aria-label="Ver foto 5">
+                    <img src="../images/emblanco/emblanco4.jpg" alt="En blanco" loading="lazy">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes">Ingredientes</h2>
+                <ul class="lista-ingredientes">
                 <li>Una rosada (½ k aprox) cortada en trozos</li>
                 <li>1 Pimiento</li>
                 <li>1 cebolla</li>
@@ -99,9 +128,11 @@
                 <li>Limón</li>
                 <li>Sal</li>
             </ul>
+            </aside>
 
-            <h3>Pasos</h3>
-            <ol>
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos">Preparación</h2>
+                <ol class="lista-pasos">
                 <li>En una cacerola ponemos el agua a hervir junto al pimiento, la cebolla y el tomate.</li>
                 <li>Mientras tanto cortamos las patatas en rodajas y las añdimos a la cacerola.
                     <br>Dejamos todo hirviendo a fuego medio hasta que las patatas estén tiernas.
@@ -112,14 +143,14 @@
                 <li>Retirado del fuego añadimos el zumo de un limón.</li>
                 <li>Importante que la rosada no hierva mucho, solo el tiempo suficiente para que se cocine. Si hierve mucho quedará muy dura.</li>
             </ol>
+            </section>
         </div>
     </main>
 
-    <footer>
-        <a href=""></a>
-    </footer>
-    
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
     <!-- JavaScript -->
-    <script src="../js/main.js?v=12"></script>
+    <script src="../js/main.js?v=14"></script>
 </body>
 </html>

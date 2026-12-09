@@ -104,6 +104,46 @@ main.receta-pagina {
     color: var(--color-texto);
 }
 
+/* Subtítulos y listas nutricionales opcionales dentro de la descripción */
+.receta-descripcion h4 {
+    font-family: var(--fuente-titulos);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--color-primario);
+    margin: 0.65rem 0 0;
+    padding: 0;
+}
+
+.receta-descripcion ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.85rem 1.1rem;
+    background-color: var(--color-superficie-clara);
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio-pequeno);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.receta-descripcion ul li {
+    position: relative;
+    padding: 0 0 0 1.15rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.receta-descripcion ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-acento);
+}
+
 /*-----------------------------------------------------*/
 /*---- Galería / carrusel de fotos responsive ---------*/
 /*-----------------------------------------------------*/
@@ -112,6 +152,13 @@ main.receta-pagina {
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
+}
+
+/* Oculta limpiamente la galería (0 fotos) o controles (1 foto) */
+.receta-galeria[hidden],
+.slider-btn[hidden],
+.receta-pagina .thumbs-container[hidden] {
+    display: none;
 }
 
 .receta-pagina .slider {
@@ -302,9 +349,68 @@ main.receta-pagina {
     background-color: var(--color-acento);
 }
 
+/* Columna de elaboración (admite uno o varios bloques, ej. tradicional + Thermomix) */
+.receta-elaboraciones {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
 /* Tarjeta de pasos numerados visualmente */
 .receta-elaboracion {
     background-color: var(--color-superficie-clara);
+}
+
+/* Pasos previos opcionales antes de la lista numerada (ej. remojo de almejas) */
+.pasos-previos {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0.9rem 1.1rem;
+    background-color: var(--color-fondo);
+    border-left: 3px solid var(--color-acento);
+    border-radius: 0 var(--radio-pequeno) var(--radio-pequeno) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pasos-previos li {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-texto);
+    padding: 0;
+}
+
+/* Notas o consejos finales tras los pasos */
+.pasos-nota {
+    margin: 1.25rem 0 0;
+    padding: 0.85rem 1.05rem;
+    background-color: var(--color-fondo);
+    border-radius: var(--radio-pequeno);
+    border: 1px solid var(--color-borde-suave);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-texto);
+}
+
+/* Separador para una segunda variante de receta en la misma página (ej. Gazpachuelo sin pescado) */
+.receta-variante {
+    margin-top: 1.25rem;
+    padding-top: 2.5rem;
+    border-top: 2px solid var(--color-borde-suave);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.receta-variante-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-primario);
+    margin: 0;
+    padding: 0;
 }
 
 .lista-pasos {
@@ -410,67 +516,4 @@ main.receta-pagina {
         height: 1.95rem;
         font-size: 0.86rem;
     }
-}
-
-/*-----------------------------------------------------*/
-/*---- Compatibilidad temporal para recetas sin migrar -*/
-/*---- (se limpiará al actualizar las otras 11 páginas) -*/
-/*-----------------------------------------------------*/
-
-.pasos ul,
-.pasos ol {
-    margin-left: 2rem;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-}
-
-.pasos li {
-    padding-bottom: 0.85rem;
-}
-
-.pasos .slider {
-    overflow: hidden;
-    width: 65%;
-    margin: auto;
-}
-
-.pasos .slider--inner {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    overflow-x: scroll;
-    scroll-snap-type: x mandatory;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
-}
-
-.pasos .slider--inner img {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    width: 100%;
-    min-width: 100%;
-    scroll-snap-align: center;
-}
-
-.pasos .thumbs-container {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-    max-width: 65%;
-    margin: 15px auto 0;
-    overflow-x: auto;
-}
-
-.pasos .thumb {
-    width: 70px;
-    object-fit: cover;
-    border-radius: 4px;
-    cursor: pointer;
-    opacity: 0.6;
-    transition: 0.3s;
-}
-
-.pasos .thumb.active {
-    opacity: 1;
-    outline: 2px solid #fff;
 }

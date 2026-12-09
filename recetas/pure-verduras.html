@@ -47,52 +47,84 @@
     }
     </script>
 
-    <link rel="stylesheet" href="../css/style.css?v=14">
-    <link rel="stylesheet" href="../css/recetas.css?v=7">
+    <link rel="stylesheet" href="../css/style.css?v=15">
+    <link rel="stylesheet" href="../css/recetas.css?v=9">
 </head>
 
 <body>
-    <!-- Cabecera -->
+    <!-- Cabecera compartida (components/header.html) -->
     <header id="header"></header>
 
-    <a name="pasos"></a>
+    <!-- Ficha de receta -->
+    <main class="receta-pagina" id="pasos">
+        <!-- Barra superior: enlace de vuelta y categoría -->
+        <div class="receta-topbar">
+            <a href="../index.html#recetas" class="receta-volver">
+                <span aria-hidden="true">←</span> Volver a recetas
+            </a>
+            <span class="receta-categoria">Puré</span>
+        </div>
 
-    <!-- Contenedor principal -->
-    <main class="contenedor">
-        <div class="pasos">
-            <div>
-                <h2>Puré de Verduras</h2>
-
-                <div class="slider">
-                    <div class="slider--inner">
-                        <img src="../images/pure1.jpg" alt="Puré de verduras">
-                        <img src="../images/pure-verduras/pure2.jpg" alt="Puré de verduras">
-                        <img src="../images/pure-verduras/pure3.jpg" alt="Puré de verduras">
-                        <img src="../images/pure-verduras/pure4.jpg" alt="Puré de verduras">
-                        <img src="../images/pure-verduras/pure5.jpg" alt="Puré de verduras">
-                        <img src="../images/pure-verduras/pure6.jpg" alt="Puré de verduras">
-                    </div>
-                </div>
-                
-                <!-- Miniaturas -->
-                <div class="thumbs-container">
-                    <img class="thumb" data-index="0" src="../images/pure1.jpg" alt="Puré de verduras">
-                    <img class="thumb" data-index="1" src="../images/pure-verduras/pure2.jpg" alt="Puré de verduras">
-                    <img class="thumb" data-index="2" src="../images/pure-verduras/pure3.jpg" alt="Puré de verduras">
-                    <img class="thumb" data-index="3" src="../images/pure-verduras/pure4.jpg" alt="Puré de verduras">
-                    <img class="thumb" data-index="4" src="../images/pure-verduras/pure5.jpg" alt="Puré de verduras">
-                    <img class="thumb" data-index="5" src="../images/pure-verduras/pure6.jpg" alt="Puré de verduras">
-                </div>
-
-                <h3>Descripción</h3>
+        <!-- Cabecera de la receta: título y descripción -->
+        <header class="receta-cabecera">
+            <h1 class="receta-titulo">Puré de Verduras</h1>
+            <div class="receta-descripcion">
                 <p>Las verduras se convierten en una interesante fuente de vitaminas y nutrientes. Es por ello por lo que su consumo supone un refuerzo para el sistema inmunológico.</p>
                 <p>Son platos muy fáciles de digerir. Se pueden elegir las verduras que más nos gusten o se disponga en el momento en casa. Siempre son todas muy ricas.</p>
             </div>
-        </div>
+        </header>
 
-        <div class="pasos">
-            <h3>Ingredientes</h3>
-            <ul>
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de Puré de Verduras">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/pure1.jpg" alt="Puré de verduras">
+                    <img src="../images/pure-verduras/pure2.jpg" alt="Puré de verduras" loading="lazy">
+                    <img src="../images/pure-verduras/pure3.jpg" alt="Puré de verduras" loading="lazy">
+                    <img src="../images/pure-verduras/pure4.jpg" alt="Puré de verduras" loading="lazy">
+                    <img src="../images/pure-verduras/pure5.jpg" alt="Puré de verduras" loading="lazy">
+                    <img src="../images/pure-verduras/pure6.jpg" alt="Puré de verduras" loading="lazy">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de Puré de Verduras">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/pure1.jpg" alt="Puré de verduras">
+                </button>
+                <button type="button" class="thumb" data-index="1" role="tab" aria-selected="false" aria-label="Ver foto 2">
+                    <img src="../images/pure-verduras/pure2.jpg" alt="Puré de verduras" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="2" role="tab" aria-selected="false" aria-label="Ver foto 3">
+                    <img src="../images/pure-verduras/pure3.jpg" alt="Puré de verduras" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="3" role="tab" aria-selected="false" aria-label="Ver foto 4">
+                    <img src="../images/pure-verduras/pure4.jpg" alt="Puré de verduras" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="4" role="tab" aria-selected="false" aria-label="Ver foto 5">
+                    <img src="../images/pure-verduras/pure5.jpg" alt="Puré de verduras" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="5" role="tab" aria-selected="false" aria-label="Ver foto 6">
+                    <img src="../images/pure-verduras/pure6.jpg" alt="Puré de verduras" loading="lazy">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes">Ingredientes</h2>
+                <ul class="lista-ingredientes">
                 <li>judias verdes</li>
                 <li>1 tomate</li>
                 <li>½ cebolla</li>
@@ -107,23 +139,25 @@
                 <li>un cucharón de aceite</li>
                 <li>agua 1.7l. - 2l. aprox.</li>
             </ul>
+            </aside>
 
-            <h3>Pasos</h3>
-            <ol>
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos">Preparación</h2>
+                <ol class="lista-pasos">
                 <li>Se echan todos los ingredientes con el agua en la olla y se pone a hervir. Se pone todo a la vez.</li>
                 <li>Dejamos todo hirviendo a fuego medio.</li>
                 <li>En la olla express una vez que hierva se deja una media hora.</li>
                 <li>En la olla convencional una hora aprox.</li>
                 <li>Una vez pasado el tiempo de cocción, se tritura todo muy bien. Se puede pasar por el chino para que quede una textura más fina.</li>
             </ol>
+            </section>
         </div>
     </main>
 
-    <footer>
-        <a href=""></a>
-    </footer>
-    
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
     <!-- JavaScript -->
-    <script src="../js/main.js?v=12"></script>
+    <script src="../js/main.js?v=14"></script>
 </body>
 </html>
