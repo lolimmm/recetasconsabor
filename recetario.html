@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="./images/chef-hat.png">
+    <title>Recetario por categorías | Recetas con Sabor</title>
+    <meta name="description" content="Explora el recetario completo de Recetas con Sabor organizado por categorías: sopas, potajes, arroces, guisos y purés caseros explicados paso a paso.">
+    <link rel="stylesheet" href="./css/style.css?v=16">
+</head>
+
+<body>
+    <!-- Cabecera fija común (components/header.html) -->
+    <header id="header"></header>
+
+    <!-- Catálogo completo organizado por categorías -->
+    <main class="contenedor recetario-pagina">
+        <header class="recetario-cabecera">
+            <a href="./index.html" class="recetario-volver">
+                <span aria-hidden="true">←</span> Volver al inicio
+            </a>
+            <h1 class="recetario-titulo">Recetario por categorías</h1>
+            <p class="recetario-subtitulo">
+                Todas nuestras recetas caseras ordenadas por tipo de plato para que encuentres rápido lo que te apetece cocinar.
+            </p>
+
+            <!-- Accesos rápidos a cada categoría -->
+            <nav class="recetario-indice" aria-label="Ir a una categoría">
+                <a href="#sopas" class="filtro-btn">Sopas</a>
+                <a href="#potajes" class="filtro-btn">Potajes</a>
+                <a href="#arroces" class="filtro-btn">Arroces</a>
+                <a href="#guisos" class="filtro-btn">Guisos</a>
+                <a href="#pures" class="filtro-btn">Purés</a>
+            </nav>
+        </header>
+
+        <!-- Secciones por categoría: se generan automáticamente desde js/main.js -->
+        <div id="catalogo-categorias" class="recetario-secciones"></div>
+    </main>
+
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js?v=15"></script>
+</body>
+</html>

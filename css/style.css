@@ -306,6 +306,18 @@ body {
     outline: none;
 }
 
+/* Enlace destacado al catálogo completo en la parte superior del submenú */
+.submenu-ver-todo {
+    margin-bottom: 0.35rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--color-borde-suave);
+}
+
+.submenu-ver-todo a {
+    color: var(--color-acento);
+    font-weight: 600;
+}
+
 /* Buscador moderno y accesible con desplegable propio */
 .search-wrapper {
     position: relative;
@@ -928,6 +940,162 @@ footer {
 .receta-card:hover .receta-card-flecha,
 .receta-card-link:focus-visible .receta-card-flecha {
     transform: translateX(4px);
+}
+
+/* Botón discreto centrado debajo de las tarjetas en index.html */
+.recetas-pie {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.45rem;
+    border-radius: var(--radio-pill);
+    border: 1.5px solid var(--color-primario);
+    background-color: var(--color-superficie-clara);
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos);
+    font-size: 0.94rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+}
+
+.btn-secundario:hover,
+.btn-secundario:focus-visible {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-superficie-clara);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-card);
+    outline: none;
+}
+
+/*-----------------------------------------------------*/
+/*---- Página de recetario completo (recetario.html) --*/
+/*-----------------------------------------------------*/
+
+main.recetario-pagina {
+    max-width: var(--ancho-maximo);
+    padding: 2rem 0 3.5rem;
+    gap: 2.5rem;
+}
+
+.recetario-cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.85rem;
+}
+
+.recetario-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: var(--radio-pill);
+    background-color: var(--color-superficie-clara);
+    border: 1px solid var(--color-borde-suave);
+    color: var(--color-primario);
+    font-family: var(--fuente-titulos);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion), transform var(--transicion);
+}
+
+.recetario-volver:hover,
+.recetario-volver:focus-visible {
+    background-color: var(--color-superficie);
+    border-color: var(--color-acento);
+    color: var(--color-acento);
+    transform: translateX(-2px);
+    outline: none;
+}
+
+.recetario-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+    font-weight: 700;
+    color: var(--color-primario);
+    margin: 0;
+    padding: 0;
+}
+
+.recetario-titulo::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin: 0.65rem auto 0;
+    border-radius: var(--radio-pill);
+    background-color: var(--color-acento);
+}
+
+.recetario-subtitulo {
+    font-family: var(--fuente-base);
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    color: var(--color-secundario);
+    max-width: 580px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Barra de accesos rápidos por categoría en recetario.html */
+.recetario-indice {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.recetario-indice .filtro-btn {
+    text-decoration: none;
+}
+
+/* Bloques de cada categoría en el catálogo completo */
+.recetario-secciones {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.recetario-categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.recetario-categoria-cabecera {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 2px solid var(--color-borde-suave);
+}
+
+.recetario-categoria-titulo {
+    font-family: var(--fuente-titulos);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    color: var(--color-primario);
+    margin: 0;
+    padding: 0;
+}
+
+.recetario-categoria-total {
+    font-family: var(--fuente-titulos);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-secundario);
 }
 
 /*-----------------------------------------------------*/

@@ -37,6 +37,18 @@ const RECETAS = [
     { titulo: "Arroz con habichuelas", categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.png" },
 ];
 
+// Número máximo de recetas que se muestran en la portada al ver "Todas"
+const MAX_RECETAS_PORTADA = 12;
+
+// Secciones y anclas del recetario completo (recetario.html)
+const CATEGORIAS_CATALOGO = [
+    { clave: "Sopa",   titulo: "Sopas",   id: "sopas" },
+    { clave: "Potaje", titulo: "Potajes", id: "potajes" },
+    { clave: "Arroz",  titulo: "Arroces", id: "arroces" },
+    { clave: "Guiso",  titulo: "Guisos",  id: "guisos" },
+    { clave: "Puré",   titulo: "Purés",   id: "pures" },
+];
+
 // Devuelve el enlace a una receta, saltando directamente a la sección de pasos
 const enlaceReceta = (receta) => `${BASE}${receta.url}#pasos`;
 
@@ -56,7 +68,7 @@ async function cargarHeader() {
     if (!contenedor) return;
 
     try {
-        const respuesta = await fetch(`${BASE}components/header.html?v=3`, { cache: "no-store" });
+        const respuesta = await fetch(`${BASE}components/header.html?v=4`);
         if (!respuesta.ok) throw new Error(respuesta.status);
         const html = await respuesta.text();
 
@@ -71,14 +83,17 @@ async function cargarHeader() {
     }
 }
 
-// Crea un <li> con enlace por cada receta dentro del submenú "Recetas"
+// Crea el enlace destacado al recetario completo y un <li> por cada receta
 function rellenarSubmenu() {
     const submenu = document.getElementById("submenu-recetas");
     if (!submenu) return;
 
-    submenu.innerHTML = RECETAS.map(r =>
+    const verTodo = `<li class="submenu-ver-todo"><a href="${BASE}recetario.html">Todas por categoría →</a></li>`;
+    const items = RECETAS.map(r =>
         `<li><a href="${enlaceReceta(r)}">${r.titulo}</a></li>`
     ).join("");
+
+    submenu.innerHTML = verTodo + items;
 }
 
 
@@ -89,7 +104,7 @@ async function cargarFooter() {
     if (!contenedor) return;
 
     try {
-        const respuesta = await fetch(`${BASE}components/footer.html?v=3`, { cache: "no-store" });
+        const respuesta = await fetch(`${BASE}components/footer.html?v=4`);
         if (!respuesta.ok) throw new Error(respuesta.status);
         const html = await respuesta.text();
 
@@ -104,24 +119,20 @@ async function cargarFooter() {
 }
 
 /* =========================================================
-   TARJETAS DE LA PÁGINA PRINCIPAL
+   TARJETAS DE PORTADA Y RECETARIO POR CATEGORÍAS
    ========================================================= */
 
-// Genera una tarjeta clicable (imagen + categoría + título + enlace) por receta
-// dentro de #lista-recetas. Acepta una lista filtrada o muestra todas por defecto.
-function pintarTarjetas(lista = RECETAS) {
-    const contenedor = document.getElementById("lista-recetas");
-    if (!contenedor) return;
+// Devuelve el HTML de una tarjeta clicable (.receta-card) reutilizable
+// tanto en index.html como en recetario.html.
+function crearTarjetaHtml(r) {
+    // Si una receta no tiene imagen, mostramos un respaldo limpio con el gorro de chef
+    const media = r.imagen
+        ? `<img src="${BASE}${r.imagen}" alt="${r.titulo}" class="receta-card-img" loading="lazy">`
+        : `<div class="receta-card-placeholder" aria-hidden="true">
+               <img src="${BASE}images/chef-hat.png" alt="" class="receta-card-placeholder-icon">
+           </div>`;
 
-    contenedor.innerHTML = lista.map(r => {
-        // Si una receta no tiene imagen, mostramos un respaldo limpio con el gorro de chef
-        const media = r.imagen
-            ? `<img src="${BASE}${r.imagen}" alt="${r.titulo}" class="receta-card-img" loading="lazy">`
-            : `<div class="receta-card-placeholder" aria-hidden="true">
-                   <img src="${BASE}images/chef-hat.png" alt="" class="receta-card-placeholder-icon">
-               </div>`;
-
-        return `
+    return `
         <article class="receta-card">
             <a href="${enlaceReceta(r)}" class="receta-card-link">
                 <div class="receta-card-media">
@@ -136,6 +147,40 @@ function pintarTarjetas(lista = RECETAS) {
                 </div>
             </a>
         </article>`;
+}
+
+// Genera las tarjetas en #lista-recetas (index.html).
+// Cuando limitar es true (vista "Todas"), muestra como máximo MAX_RECETAS_PORTADA.
+function pintarTarjetas(lista = RECETAS, limitar = true) {
+    const contenedor = document.getElementById("lista-recetas");
+    if (!contenedor) return;
+
+    const visibles = limitar ? lista.slice(0, MAX_RECETAS_PORTADA) : lista;
+    contenedor.innerHTML = visibles.map(crearTarjetaHtml).join("");
+}
+
+// Genera el catálogo completo por categorías en recetario.html (#catalogo-categorias).
+// Solo actúa en páginas que incluyan ese contenedor.
+function pintarRecetario() {
+    const contenedor = document.getElementById("catalogo-categorias");
+    if (!contenedor) return;
+
+    contenedor.innerHTML = CATEGORIAS_CATALOGO.map(cat => {
+        const recetasCat = RECETAS.filter(r => r.categoria === cat.clave);
+        if (!recetasCat.length) return "";
+
+        const etiquetaTotal = `${recetasCat.length} ${recetasCat.length === 1 ? "receta" : "recetas"}`;
+
+        return `
+            <section class="recetario-categoria" id="${cat.id}" aria-labelledby="titulo-${cat.id}">
+                <div class="recetario-categoria-cabecera">
+                    <h2 class="recetario-categoria-titulo" id="titulo-${cat.id}">${cat.titulo}</h2>
+                    <span class="recetario-categoria-total">${etiquetaTotal}</span>
+                </div>
+                <div class="recetas-grid">
+                    ${recetasCat.map(crearTarjetaHtml).join("")}
+                </div>
+            </section>`;
     }).join("");
 }
 
@@ -157,11 +202,12 @@ function inicializarFiltros() {
                 b.setAttribute("aria-pressed", String(esActivo));
             });
 
-            const filtradas = categoria === "Todas"
+            const esTodas = categoria === "Todas";
+            const filtradas = esTodas
                 ? RECETAS
                 : RECETAS.filter(r => r.categoria === categoria);
 
-            pintarTarjetas(filtradas);
+            pintarTarjetas(filtradas, esTodas);
         });
     });
 }
@@ -506,5 +552,6 @@ function inicializarCarrusel() {
 cargarHeader();
 cargarFooter();
 pintarTarjetas();
+pintarRecetario();
 inicializarFiltros();
 inicializarCarrusel();

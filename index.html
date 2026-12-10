@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" sizes="32x32" href="./images/chef-hat.png">
     <title>Recetas con Sabor</title>
-    <link rel="stylesheet" href="./css/style.css?v=15">
+    <link rel="stylesheet" href="./css/style.css?v=16">
 </head>
 
 <body>
@@ -57,6 +57,13 @@
 
             <!-- Tarjetas de recetas: se generan dinámicamente desde el array RECETAS de js/main.js -->
             <div class="recetas-grid" id="lista-recetas"></div>
+
+            <!-- Acceso al catálogo completo organizado por categorías -->
+            <div class="recetas-pie">
+                <a href="./recetario.html" class="btn-secundario">
+                    Ver todas las recetas por categoría <span aria-hidden="true">→</span>
+                </a>
+            </div>
         </section>
     </main>
 
@@ -64,6 +71,6 @@
     <div id="footer"></div>
 
     <!-- JavaScript -->
-    <script src="js/main.js?v=14"></script>
+    <script src="js/main.js?v=15"></script>
 </body>
 </html>
