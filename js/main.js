@@ -27,14 +27,14 @@ const RECETAS = [
     { titulo: "En blanco", categoria: "Sopa", url: "recetas/emblanco.html", imagen: "images/emblanco.jpg" },
     { titulo: "Puré de verduras", categoria: "Puré", url: "recetas/pure-verduras.html", imagen: "images/pure1.jpg" },
     { titulo: "Magro con tomates", categoria: "Guiso", url: "recetas/magro-tomates.html", imagen: "images/magro-tomates.jpg" },
-    { titulo: "Gazpachuelo", categoria: "Sopa", url: "recetas/gazpachuelo.html", imagen: "images/gazpachuelo.png" },
+    { titulo: "Gazpachuelo", categoria: "Sopa", url: "recetas/gazpachuelo.html", imagen: "images/gazpachuelo.jpg" },
     { titulo: "Lentejas", categoria: "Potaje", url: "recetas/lentejas.html", imagen: "images/lentejas.jpg" },
-    { titulo: "Potaje de habichuelas o fabada", categoria: "Potaje", url: "recetas/habichuelas.html", imagen: "images/habichuelas-fabada.png" },
+    { titulo: "Potaje de habichuelas o fabada", categoria: "Potaje", url: "recetas/habichuelas.html", imagen: "images/habichuelas-fabada.jpg" },
     { titulo: "Cazuela de patatas con costilla", categoria: "Guiso", url: "recetas/cazuela-costilla.html", imagen: "images/cazuela-costilla.jpg" },
-    { titulo: "Cazuela de patatas con pollo", categoria: "Guiso", url: "recetas/cazuela-pollo.html", imagen: "images/cazuela-pollo.png" },
+    { titulo: "Cazuela de patatas con pollo", categoria: "Guiso", url: "recetas/cazuela-pollo.html", imagen: "images/cazuela-pollo.jpg" },
     { titulo: "Cazuela de arroz", categoria: "Arroz", url: "recetas/cazuela-arroz.html", imagen: "images/cazuela-arroz.jpg" },
     { titulo: "Cazuela de fideos", categoria: "Guiso", url: "recetas/cazuela-fideos.html", imagen: "images/cazuela-fideos.jpg" },
-    { titulo: "Arroz con habichuelas", categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.png" },
+    { titulo: "Arroz con habichuelas", categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.jpg" },
 ];
 
 // Número máximo de recetas que se muestran en la portada al ver "Todas"
