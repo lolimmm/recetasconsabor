@@ -35,6 +35,7 @@ const RECETAS = [
     { titulo: "Cazuela de arroz", categoria: "Arroz", url: "recetas/cazuela-arroz.html", imagen: "images/cazuela-arroz.jpg" },
     { titulo: "Cazuela de fideos", categoria: "Guiso", url: "recetas/cazuela-fideos.html", imagen: "images/cazuela-fideos.jpg" },
     { titulo: "Arroz con habichuelas", categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.jpg" },
+    { titulo: "Revuelto de habas con jamón", categoria: "Guiso", url: "recetas/revuelto-habas.html", imagen: "images/habas.jpg" },
 ];
 
 // Número máximo de recetas que se muestran en la portada al ver "Todas"

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="../images/chef-hat.png">
+    <title>Revuelto de habas con jamón | Recetas con Sabor</title>
+    <!-- Meta descripción -->
+    <meta name="description" content="Revuelto de habas con jamón, huevo y AOVE: una receta tradicional andaluza, sencilla, saludable y perfecta para aprovechar las habas tiernas de temporada.">
+    <!-- Datos estructurados JSON-LD mínimos -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org/",
+        "@type": "Recipe",
+        "name": "Revuelto de habas con jamón",
+        "image": [
+            "https://recetasconsabor.es/images/habas.jpg"
+        ],
+        "description": "Un plato tradicional, sencillo y muy sabroso de la cocina casera andaluza, ideal para aprovechar las habas tiernas de temporada. Es, además, una receta muy nutritiva y saludable: las habas aportan fibra, proteína vegetal y minerales; los huevos suman proteínas de alto valor biológico y vitaminas esenciales; y el aceite de oliva virgen extra (AOVE) la redondea con sus grasas saludables y antioxidantes naturales.",
+        "recipeIngredient": [
+            "500 gr. de habas",
+            "1 cebolla pequeña",
+            "125 - 150 gr. aprox. de jamón en taquitos",
+            "6 huevos",
+            "Aceite de oliva virgen extra (AOVE) suficiente para freír la cebolla y las habas",
+            "Sal (poca, ya que lleva jamón)"
+        ],
+        "recipeInstructions": [
+            "Cortamos la cebolla en trozos pequeños y la ponemos a pochar en una sartén con aceite de oliva virgen extra, dejándola hacer un poco.",
+            "Enjuagamos las habas. Si son tiernas, solo les quitamos los filos y las cortamos en trozos con su vaina; si no son tiernas, habrá que desgranarlas primero para quedarnos únicamente con los granos. Las añadimos a la sartén junto a la cebolla y las dejamos freír a fuego medio hasta que estén tiernas y bien fritas.",
+            "Cuando las habas ya estén en su punto, añadimos los taquitos de jamón y los salteamos solo un poco. Si ves que la sartén tiene mucho aceite, conviene retirar el exceso antes del siguiente paso.",
+            "Por último, batimos los huevos en un bol con una pizca de sal (poca) y los echamos a la sartén, removiendo todo continuamente para que cuajen a tu gusto sin que se quemen."
+        ],
+        "recipeCategory": "Guisos",
+        "recipeCuisine": "Andaluza",
+        "keywords": "Revuelto de habas con jamón, habas con jamón, cocina malagueña, recetas de Cártama, Valle del Guadalhorce, cocina tradicional andaluza",
+        "author": {
+            "@type": "Person",
+            "name": "recetasconsabor.es"
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="../css/style.css?v=16">
+    <link rel="stylesheet" href="../css/recetas.css?v=9">
+</head>
+
+<body>
+    <!-- Cabecera compartida (components/header.html) -->
+    <header id="header"></header>
+
+    <!-- Ficha de receta -->
+    <main class="receta-pagina" id="pasos">
+        <!-- Barra superior: enlace de vuelta y categoría -->
+        <div class="receta-topbar">
+            <a href="../index.html#recetas" class="receta-volver">
+                <span aria-hidden="true">←</span> Volver a recetas
+            </a>
+            <span class="receta-categoria">Guiso</span>
+        </div>
+
+        <!-- Cabecera de la receta: título principal y descripción -->
+        <header class="receta-cabecera">
+            <h1 class="receta-titulo">Revuelto de habas con jamón</h1>
+            <div class="receta-descripcion">
+                <p>Un plato tradicional, sencillo y muy sabroso de la cocina casera andaluza, ideal para aprovechar las habas tiernas de temporada. Es, además, una receta muy nutritiva y saludable: las habas aportan fibra, proteína vegetal y minerales; los huevos suman proteínas de alto valor biológico y vitaminas esenciales; y el aceite de oliva virgen extra (AOVE) la redondea con sus grasas saludables y antioxidantes naturales.</p>
+            </div>
+        </header>
+
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de Revuelto de habas con jamón">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/habas.jpg" alt="Revuelto de habas con jamón">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de Revuelto de habas con jamón">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/habas.jpg" alt="Revuelto de habas con jamón">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes">Ingredientes</h2>
+                <ul class="lista-ingredientes">
+                    <li>500 gr. de habas</li>
+                    <li>1 cebolla pequeña</li>
+                    <li>125 - 150 gr. aprox. de jamón en taquitos</li>
+                    <li>6 huevos</li>
+                    <li>Aceite de oliva virgen extra (AOVE) suficiente para freír la cebolla y las habas</li>
+                    <li>Sal (poca, ya que lleva jamón)</li>
+                </ul>
+            </aside>
+
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos">Preparación</h2>
+                <ol class="lista-pasos">
+                    <li>Cortamos la cebolla en trozos pequeños y la ponemos a pochar en una sartén con aceite de oliva virgen extra, dejándola hacer un poco.</li>
+                    <li>Enjuagamos las habas. Si son tiernas, solo les quitamos los filos y las cortamos en trozos con su vaina; si no son tiernas, habrá que desgranarlas primero para quedarnos únicamente con los granos. Las añadimos a la sartén junto a la cebolla y las dejamos freír a fuego medio hasta que estén tiernas y bien fritas.</li>
+                    <li>Cuando las habas ya estén en su punto, añadimos los taquitos de jamón y los salteamos solo un poco. Si ves que la sartén tiene mucho aceite, conviene retirar el exceso antes del siguiente paso.</li>
+                    <li>Por último, batimos los huevos en un bol con una pizca de sal (poca) y los echamos a la sartén, removiendo todo continuamente para que cuajen a tu gusto sin que se quemen.</li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js?v=17"></script>
+</body>
+</html>
