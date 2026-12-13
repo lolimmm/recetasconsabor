@@ -36,6 +36,7 @@ const RECETAS = [
     { titulo: "Cazuela de fideos", categoria: "Guiso", url: "recetas/cazuela-fideos.html", imagen: "images/cazuela-fideos.jpg" },
     { titulo: "Arroz con habichuelas", categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.jpg" },
     { titulo: "Revuelto de habas con jamón", categoria: "Guiso", url: "recetas/revuelto-habas.html", imagen: "images/habas.jpg" },
+    { titulo: "Albóndigas en salsa de almendras", categoria: "Guiso", url: "recetas/albondigas-salsa-almendras.html", imagen: "images/albondigas-salsa-almendras.jpg" },
 ];
 
 // Número máximo de recetas que se muestran en la portada al ver "Todas"
