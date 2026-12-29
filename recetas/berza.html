@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="../images/chef-hat.png">
+    <title>Berza | Recetas con Sabor</title>
+    <!-- Meta descripción -->
+    <meta name="description" content="Berza tradicional malagueña con garbanzos, alubias, calabaza, judías verdes, acelgas o coles y su pringá. Receta casera en olla exprés paso a paso.">
+    <!-- Datos estructurados JSON-LD mínimos -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org/",
+        "@type": "Recipe",
+        "name": "Berza",
+        "image": [
+            "https://recetasconsabor.es/images/berza.jpg",
+            "https://recetasconsabor.es/images/berza/berza2.jpg",
+            "https://recetasconsabor.es/images/berza/berza3.jpg",
+            "https://recetasconsabor.es/images/berza/berza4.jpg",
+            "https://recetasconsabor.es/images/berza/berza5.jpg",
+            "https://recetasconsabor.es/images/berza/berza6.jpg"
+        ],
+        "description": "Un potaje tradicional de cuchara, contundente y con todo el sabor de la cocina casera malagueña y andaluza. Elaborada con garbanzos, alubias blancas, verdura de temporada —judías verdes, acelgas o coles— y su buena «pringá», es una de esas recetas de siempre pensadas para reconfortar el cuerpo y aprovechar lo mejor de la huerta.",
+        "recipeIngredient": [
+            "500 - 700 gr. de judías verdes planas (pueden ser también acelgas o coles)",
+            "300 gr. de garbanzos (puestos en remojo la noche anterior)",
+            "200 gr. de habichuelas blancas / alubias (puestas en remojo la noche anterior)",
+            "1 añejo (solo pellejo)",
+            "Costilla o magro de cerdo",
+            "1 trozo de tocino fresco",
+            "Media morcilla",
+            "1 trozo de calabaza (unos 400 gr.)",
+            "2 ó 3 patatas medianas",
+            "1,5 l. de agua aprox.",
+            "1 cucharadita de pimentón dulce",
+            "Sal"
+        ],
+        "recipeInstructions": [
+            "En la olla exprés ponemos todos los ingredientes menos las patatas y la morcilla. Dejamos cocer aproximadamente una media hora.",
+            "Pasado ese tiempo, añadimos las patatas cortadas a cachitos y la morcilla. Dejamos que vuelva a hervir hasta que las patatas estén tiernas.",
+            "Variante con acelgas: Se prepara exactamente igual que con las judías verdes.",
+            "Variante con coles: Como las coles se cuecen muy rápidas (al igual que las patatas y la morcilla), se añaden en el segundo paso junto con la morcilla, y en esta versión no se le echan patatas."
+        ],
+        "recipeCategory": "Potajes",
+        "recipeCuisine": "Malagueña",
+        "keywords": "Berza, berza malagueña, potaje de berza, cocina malagueña, recetas de Cártama, Valle del Guadalhorce, cocina tradicional andaluza",
+        "author": {
+            "@type": "Person",
+            "name": "recetasconsabor.es"
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="../css/style.css?v=16">
+    <link rel="stylesheet" href="../css/recetas.css?v=10">
+</head>
+
+<body>
+    <!-- Cabecera compartida (components/header.html) -->
+    <header id="header"></header>
+
+    <!-- Ficha de receta -->
+    <main class="receta-pagina" id="pasos">
+        <!-- Barra superior: enlace de vuelta y categoría -->
+        <div class="receta-topbar">
+            <a href="../index.html#recetas" class="receta-volver">
+                <span aria-hidden="true">←</span> Volver a recetas
+            </a>
+            <span class="receta-categoria">Potaje</span>
+        </div>
+
+        <!-- Cabecera de la receta: título principal y descripción -->
+        <header class="receta-cabecera">
+            <h1 class="receta-titulo">Berza</h1>
+            <div class="receta-descripcion">
+                <p>Un potaje tradicional de cuchara, contundente y con todo el sabor de la cocina casera malagueña y andaluza. Elaborada con garbanzos, alubias blancas, verdura de temporada —judías verdes, acelgas o coles— y su buena «pringá», es una de esas recetas de siempre pensadas para reconfortar el cuerpo y aprovechar lo mejor de la huerta.</p>
+            </div>
+        </header>
+
+        <!-- Galería / carrusel adaptativo (0, 1 o varias fotos) -->
+        <section class="receta-galeria" aria-label="Galería de fotos de Berza">
+            <div class="slider">
+                <div class="slider--inner">
+                    <img src="../images/berza.jpg" alt="Berza">
+                    <img src="../images/berza/berza2.jpg" alt="Berza" loading="lazy">
+                    <img src="../images/berza/berza3.jpg" alt="Berza" loading="lazy">
+                    <img src="../images/berza/berza4.jpg" alt="Berza" loading="lazy">
+                    <img src="../images/berza/berza5.jpg" alt="Berza" loading="lazy">
+                    <img src="../images/berza/berza6.jpg" alt="Berza" loading="lazy">
+                </div>
+                <button type="button" class="slider-btn slider-prev" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button type="button" class="slider-btn slider-next" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Miniaturas -->
+            <div class="thumbs-container" role="tablist" aria-label="Miniaturas de Berza">
+                <button type="button" class="thumb active" data-index="0" role="tab" aria-selected="true" aria-label="Ver foto 1">
+                    <img src="../images/berza.jpg" alt="Berza">
+                </button>
+                <button type="button" class="thumb" data-index="1" role="tab" aria-selected="false" aria-label="Ver foto 2">
+                    <img src="../images/berza/berza2.jpg" alt="Berza" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="2" role="tab" aria-selected="false" aria-label="Ver foto 3">
+                    <img src="../images/berza/berza3.jpg" alt="Berza" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="3" role="tab" aria-selected="false" aria-label="Ver foto 4">
+                    <img src="../images/berza/berza4.jpg" alt="Berza" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="4" role="tab" aria-selected="false" aria-label="Ver foto 5">
+                    <img src="../images/berza/berza5.jpg" alt="Berza" loading="lazy">
+                </button>
+                <button type="button" class="thumb" data-index="5" role="tab" aria-selected="false" aria-label="Ver foto 6">
+                    <img src="../images/berza/berza6.jpg" alt="Berza" loading="lazy">
+                </button>
+            </div>
+        </section>
+
+        <!-- Cuerpo de la receta: Ingredientes y Elaboración -->
+        <div class="receta-cuerpo">
+            <aside class="receta-bloque receta-ingredientes" aria-labelledby="titulo-ingredientes">
+                <h2 class="receta-bloque-titulo" id="titulo-ingredientes">Ingredientes</h2>
+                <ul class="lista-ingredientes">
+                    <li>500 - 700 gr. de judías verdes planas (pueden ser también acelgas o coles)</li>
+                    <li>300 gr. de garbanzos (puestos en remojo la noche anterior)</li>
+                    <li>200 gr. de habichuelas blancas / alubias (puestas en remojo la noche anterior)</li>
+                    <li>1 añejo (solo pellejo)</li>
+                    <li>Costilla o magro de cerdo</li>
+                    <li>1 trozo de tocino fresco</li>
+                    <li>Media morcilla</li>
+                    <li>1 trozo de calabaza (unos 400 gr.)</li>
+                    <li>2 ó 3 patatas medianas</li>
+                    <li>1,5 l. de agua aprox.</li>
+                    <li>1 cucharadita de pimentón dulce</li>
+                    <li>Sal</li>
+                </ul>
+            </aside>
+
+            <section class="receta-bloque receta-elaboracion" aria-labelledby="titulo-pasos">
+                <h2 class="receta-bloque-titulo" id="titulo-pasos">Preparación</h2>
+                <ol class="lista-pasos">
+                    <li>En la olla exprés ponemos todos los ingredientes menos las patatas y la morcilla. Dejamos cocer aproximadamente una media hora.</li>
+                    <li>Pasado ese tiempo, añadimos las patatas cortadas a cachitos y la morcilla. Dejamos que vuelva a hervir hasta que las patatas estén tiernas.</li>
+                </ol>
+
+                <h3 class="receta-subtitulo">Variantes</h3>
+                <p class="pasos-nota"><strong>Variante con acelgas:</strong> Se prepara exactamente igual que con las judías verdes.</p>
+                <p class="pasos-nota"><strong>Variante con coles:</strong> Como las coles se cuecen muy rápidas (al igual que las patatas y la morcilla), se añaden en el segundo paso junto con la morcilla, y en esta versión no se le echan patatas.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de página común (components/footer.html) -->
+    <div id="footer"></div>
+
+    <!-- JavaScript -->
+    <script src="../js/main.js?v=19"></script>
+</body>
+</html>
