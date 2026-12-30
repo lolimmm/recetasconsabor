@@ -35,7 +35,7 @@ const RECETAS = [
     { titulo: "Cazuela de arroz", categoria: "Arroz", url: "recetas/cazuela-arroz.html", imagen: "images/cazuela-arroz.jpg" },
     { titulo: "Cazuela de fideos", categoria: "Guiso", url: "recetas/cazuela-fideos.html", imagen: "images/cazuela-fideos.jpg" },
     { titulo: "Arroz con habichuelas", categoria: "Potaje", url: "recetas/arroz-habichuelas.html", imagen: "images/arroz-habichuelas/arroz-habichuelas7.jpg" },
-    { titulo: "Revuelto de habas con jamón", categoria: "Guiso", url: "recetas/revuelto-habas.html", imagen: "images/habas.jpg" },
+    { titulo: "Revuelto de habas con jamón", categoria: "Guiso", url: "recetas/revuelto-habas.html", imagen: "images/revuelto-habas.jpg" },
     { titulo: "Albóndigas en salsa de almendras", categoria: "Guiso", url: "recetas/albondigas-salsa-almendras.html", imagen: "images/albondigas-salsa-almendras.jpg" },
     { titulo: "Berza", categoria: "Potaje", url: "recetas/berza.html", imagen: "images/berza.jpg" },
 ];
